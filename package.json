@@ -3,10 +3,10 @@
   "private": true,
   "description": "Step-by-step timer for developing color negative film at home",
   "scripts": {
-    "build": "python3 tools/build.py",
-    "check-translations": "node tools/extract.js && python3 tools/check_i18n.py",
+    "build": "node tools/py.js tools/build.py",
+    "check-translations": "node tools/extract.js && node tools/py.js tools/check_i18n.py",
     "test": "node tests/regress.js && node tests/poc2.js && node tests/clash2.js && node tests/toggle.js && node tests/units.js && node tests/i18n.js",
-    "test:chrome": "node tests/chrome.js && node tests/csp.js && node tests/lead.js"
+    "test:chrome": "node tests/chrome.js && node tests/csp.js && node tests/lead.js && node tests/background.js && node tests/resume.js"
   },
   "devDependencies": {
     "jsdom": "24.1.3",

@@ -240,6 +240,8 @@ html, body { margin: 0; background: #15181c; }
         <label class="check" for="c41t-speakOn"><input type="checkbox" id="c41t-speakOn" checked> <span data-i18n>Say step names out loud</span></label>
         <!-- Always shown, so nobody is surprised when a language stays silent. -->
         <span class="hint" data-i18n>Spoken prompts use the voices installed on this device. Languages without one stay silent.</span>
+        <!-- Background limits that no web page can get around (see README). -->
+        <span class="hint" data-i18n>Keep the timer on screen during a run. Phones can pause its sounds in the background or when locked.</span>
         <!-- Shown when the device has no voice for the chosen language. -->
         <span class="hint" id="c41t-voiceHint" hidden></span>
       </div>
@@ -578,9 +580,9 @@ let idx = -1, phase = "idle";
 // Timing. The clock is based on a target end time (endAt) rather than counting
 // ticks, because browsers slow down timers in background tabs; comparing with
 // the real time keeps the countdown accurate. remainMs holds the time left while paused.
-// lastSec/lastEl remember the last second already handled, so each sound plays once.
+// lastSec remembers the last second already handled, so the pour-out prompt is spoken once.
 // fillNo/fillTimer track counted rinses, including a timed first soak.
-let endAt = 0, remainMs = 0, lastSec = null, lastEl = 0, curDur = 0, fillNo = 0, fillTimer = false;
+let endAt = 0, remainMs = 0, lastSec = null, curDur = 0, fillNo = 0, fillTimer = false;
 // tick: the repeating timer; wakeLock: keeps the screen on; audio: the sound engine.
 let tick = null, wakeLock = null, audio = null;
 
@@ -1038,6 +1040,19 @@ function ensureAudio() {
 }
 // How far ahead of "now" every sound is scheduled, in seconds (see tone()).
 const LEAD = 0.05;
+// ---- Why the sounds are scheduled ahead ----
+// Browsers slow down page timers when a tab is in the background or covered:
+// to about once a second, and in Chrome after 5 minutes hidden, as rarely as
+// once a minute. If each beep waited for the page's own timer, cues would
+// arrive late or go missing whenever the timer wasn't on screen.
+// The audio clock is different: it runs on its own and isn't slowed down. So
+// when a timed step starts, every cue for the whole step (ticks, invert tones,
+// knocks, the pour-out warning and the end tone) is handed to the audio clock
+// at once. Pause, Skip, Reset and turning sounds off cancel the cues still
+// waiting; Resume schedules the rest again from where the step left off.
+// Limits no web page can get around are listed in the README.
+let pending = [];        // scheduled sounds that haven't finished yet
+let stepAudioStart = 0;  // audio-clock time of second 0 of the current step
 // Play one short tone. Fading in and out avoids the click a sudden start or stop
 // makes. "to" slides the pitch down, which is what makes the knock sound hollow.
 function tone(freq, start, len, opts) {
@@ -1058,6 +1073,18 @@ function tone(freq, start, len, opts) {
   g.gain.exponentialRampToValueAtTime(o2.gain, t + o2.attack);
   g.gain.exponentialRampToValueAtTime(0.0001, t + len);
   o.connect(g).connect(audio.destination); o.start(t); o.stop(t + len + 0.05);
+  // Track it until it has played, so it can be cancelled if the step is paused.
+  const rec = { o, g };
+  pending.push(rec);
+  o.onended = () => { pending = pending.filter(x => x !== rec); };
+}
+// Silence every sound still waiting to play (and any playing right now).
+function cancelSounds() {
+  pending.forEach(({ o, g }) => {
+    try { o.onended = null; o.stop(); } catch (e) {}
+    try { g.disconnect(); } catch (e) {}
+  });
+  pending = [];
 }
 // The timer's sound vocabulary. Each cue differs in pitch, length and rhythm so
 // they can be told apart without looking:
@@ -1066,15 +1093,16 @@ function tone(freq, start, len, opts) {
 //   tock     low knock, once a second: invert once per knock
 //   drain    three beeps: 10 seconds left, start pouring out
 //   end      one long tone: step finished
-function beep(kind) {
+// "at" is how many seconds from now the cue should play (0 = right away).
+function beep(kind, at = 0) {
   if (!state.beep || !audio) return;
   // tick: soft, high and very short. Counts down the 5 seconds before an agitation.
-  if (kind === "tick") { tone(2400, 0, .03, { gain: 0.07, attack: 0.002 }); }
+  if (kind === "tick") { tone(2400, at, .03, { gain: 0.07, attack: 0.002 }); }
   // tock: low, hollow woodblock knock. One per second while you invert.
-  else if (kind === "tock") { tone(420, 0, .09, { type: "triangle", gain: 0.5, attack: 0.003, to: 260 }); }
-  else if (kind === "agitate") { tone(880, 0, .15); tone(880, .22, .15); }
-  else if (kind === "drain") { tone(660, 0, .2); tone(660, .3, .2); tone(660, .6, .2); }
-  else if (kind === "end") { tone(1046, 0, .9); }
+  else if (kind === "tock") { tone(420, at, .09, { type: "triangle", gain: 0.5, attack: 0.003, to: 260 }); }
+  else if (kind === "agitate") { tone(880, at, .15); tone(880, at + .22, .15); }
+  else if (kind === "drain") { tone(660, at, .2); tone(660, at + .3, .2); tone(660, at + .6, .2); }
+  else if (kind === "end") { tone(1046, at, .9); }
 }
 // ---- Spoken prompts ----
 // Spoken prompts use the voices already installed on the phone or computer
@@ -1146,12 +1174,12 @@ function startStep() {
   if (isCount(s) && s.firstDur) {
     fillNo = 1; fillTimer = true;
     curDur = s.firstDur;
-    remainMs = curDur * 1000; endAt = Date.now() + remainMs; lastSec = null; lastEl = 0;
+    remainMs = curDur * 1000; endAt = Date.now() + remainMs; lastSec = null;
     phase = "running";
     const mins = curDur / 60;
     const standFor = Number.isInteger(mins) ? tn(mins, "{{n}} minute", "{{n}} minutes") : tn(curDur, "{{n}} second", "{{n}} seconds");
     say(t("{{step}}. First fill, let stand for {{time}}.", { step: t(s.name), time: standFor }));
-    beep("agitate");
+    scheduleStep(0);
     run(); renderAll(); return;
   }
   if (isCount(s)) {
@@ -1160,19 +1188,40 @@ function startStep() {
     keepAwake(true); renderAll(); return;
   }
   curDur = eff(s);
-  remainMs = curDur * 1000; endAt = Date.now() + remainMs; lastSec = null; lastEl = 0;
+  remainMs = curDur * 1000; endAt = Date.now() + remainMs; lastSec = null;
   phase = "running";
   const m = Math.floor(curDur / 60), sc = curDur % 60;
   const spoken = [m ? tn(m, "{{n}} minute", "{{n}} minutes") : "", sc ? tn(sc, "{{n}} second", "{{n}} seconds") : ""].filter(Boolean).join(" ");
   say(t("{{step}}. {{time}}.", { step: t(s.name), time: spoken }));
-  beep("agitate");
+  scheduleStep(0);
   run(); renderAll();
 }
+// Every cue of the current timed step, as [seconds into the step, sound]. Uses the
+// same rules the screen uses, so what you hear always matches what it shows.
+function stepCues() {
+  const s = active()[idx], ag = s.agit, cues = [[0, "agitate"]];
+  const drainAt = Math.min(10, Math.floor(curDur / 3));
+  if (ag) for (let k = 1; k < curDur; k++) { const kind = agitationSound(ag, k, curDur - drainAt); if (kind) cues.push([k, kind]); }
+  if (drainAt > 0) cues.push([curDur - drainAt, "drain"]);
+  cues.push([curDur, "end"]);
+  return cues;
+}
+// Hand the rest of the step's cues to the audio clock, starting "from" seconds
+// into the step (0 at the start, later after a pause or a correction).
+function scheduleStep(from) {
+  cancelSounds();
+  if (!audio || !state.beep) return;
+  if (audio.state === "suspended") audio.resume().catch(() => {});
+  stepAudioStart = audio.currentTime + LEAD - from;
+  stepCues().forEach(([at, kind]) => { if (at > from || (at === 0 && from === 0)) beep(kind, at - from); });
+}
+// Seconds into the current step, by the wall clock.
+const stepElapsed = () => curDur - Math.max(0, endAt - Date.now()) / 1000;
 // Check the clock 10 times a second. Smooth enough for the display, and light on battery.
 function run() { clearInterval(tick); tick = setInterval(update, 100); update(); keepAwake(true); }
 
-// Runs every tick: update the countdown, work out what you should be doing
-// right now, and play any sound due this second.
+// Runs every tick: update the countdown and work out what you should be doing
+// right now. Sounds are not played from here (see scheduleStep).
 function update() {
   if (phase !== "running") return;
   const s = active()[idx];
@@ -1205,15 +1254,16 @@ function update() {
   }
   else setStatus(t("Let it sit."));
   if (fillTimer && !draining) setStatus(t("First fill (1 of {{total}}): let stand.", { total: s.fills }));
-  // Pour-out cue plays once, on the second it becomes due.
-  if (lastSec !== null && sec !== lastSec && sec === drainAt && drainAt > 0) { beep("drain"); say(t("Start pouring out")); }
+  // The beeps are already scheduled on the audio clock (see scheduleStep); the
+  // page only speaks the pour-out prompt, once, on the second it becomes due.
+  if (lastSec !== null && sec !== lastSec && sec === drainAt && drainAt > 0) say(t("Start pouring out"));
   lastSec = sec;
-  // Agitation sounds: at most one per whole second. If the browser paused the page
-  // (screen off, other tab) and seconds were skipped, only the current second's
-  // sound plays; replaying the missed ones would be a confusing burst of noise.
-  const e = Math.floor(elapsed);
-  if (ag && e > lastEl) agitationSound(ag, e, curDur - drainAt);
-  lastEl = Math.max(lastEl, e);
+  // If the audio clock and the wall clock have drifted apart by more than a
+  // quarter second (for example the device paused the sound engine), schedule
+  // the rest of the step again so the cues match the countdown.
+  if (audio && state.beep && audio.state === "running" && left > 0.5) {
+    if (Math.abs((audio.currentTime - stepAudioStart) - elapsed) > 0.25) scheduleStep(elapsed);
+  }
   if (left <= 0) finishStep();
 }
 
@@ -1222,26 +1272,30 @@ function nextAgitation(ag, t) {
   if (!ag.every) return Infinity;
   return (Math.floor(Math.max(t, ag.init) / ag.every) + 1) * ag.every;
 }
-// Sound for second k of a step: knock while inverting, soft ticks for the 5 s before, tone at the start
+// Which sound belongs at second k of a step: a knock while inverting, soft ticks
+// for the 5 s before an agitation, the invert tone at its start, or none.
 function agitationSound(ag, k, drainStart) {
-  if (k >= drainStart) return;
+  if (k >= drainStart) return null;
   const win = ag.every ? Math.min(5, ag.every / 3) : 0;
-  if (k < ag.init) { beep("tock"); return; }
+  if (k < ag.init) return "tock";
   if (ag.every) {
     const c = k - (k % ag.every), into = k - c;
-    if (c > ag.init && into === 0) { beep("agitate"); return; }
-    if (c > ag.init && into < win) { beep("tock"); return; }
+    if (c > ag.init && into === 0) return "agitate";
+    if (c > ag.init && into < win) return "tock";
     const nxt = nextAgitation(ag, k);
-    if (nxt < drainStart && nxt - k <= 5) beep("tick");
+    if (nxt < drainStart && nxt - k <= 5) return "tick";
   }
+  return null;
 }
 
 // End the current step: move from a timed soak to its fills, finish the run,
 // or wait between steps for you to pour. The timer never starts the next step
 // by itself, because pouring takes a different amount of time for everyone.
-function finishStep() {
+// "skipped" is true when you press Skip: the cues still waiting are cancelled and
+// the end tone plays now. At a normal finish the end tone was already scheduled.
+function finishStep(skipped) {
   clearInterval(tick);
-  beep("end");
+  if (skipped) { cancelSounds(); beep("end"); }
   const act = active(), s = act[idx];
   if (fillTimer) {
     fillTimer = false;
@@ -1272,17 +1326,17 @@ $("mainBtn").addEventListener("click", () => {
   else if (phase === "between") startStep();
   else if (phase === "counting") {
     const s = active()[idx];
-    if (fillNo >= s.fills) { finishStep(); return; }
+    if (fillNo >= s.fills) { finishStep(true); return; }
     fillNo++; beep("agitate"); say(t("Fill {{n}}", { n: fillNo })); renderAll();
   }
-  else if (phase === "running") { remainMs = endAt - Date.now(); phase = "paused"; clearInterval(tick); renderAll(); setStatus(t("Paused.")); }
-  else if (phase === "paused") { endAt = Date.now() + remainMs; phase = "running"; run(); renderAll(); }
+  else if (phase === "running") { remainMs = endAt - Date.now(); phase = "paused"; clearInterval(tick); cancelSounds(); renderAll(); setStatus(t("Paused.")); }
+  else if (phase === "paused") { endAt = Date.now() + remainMs; phase = "running"; scheduleStep(stepElapsed()); run(); renderAll(); }
   // Finishing a run adds the tank's rolls to the batch count, so the next run's time is right.
   else if (phase === "done") { state.rolls += state.tank; save(); phase = "idle"; idx = -1; renderAll(); }
 });
 $("skipBtn").addEventListener("click", () => {
   ensureAudio();
-  if (phase === "running" || phase === "paused" || phase === "counting") { finishStep(); return; }
+  if (phase === "running" || phase === "paused" || phase === "counting") { finishStep(true); return; }
   if (phase === "between") {
     const act = active();
     if (idx >= act.length - 1) { phase = "done"; keepAwake(false); renderAll(); return; }
@@ -1290,7 +1344,7 @@ $("skipBtn").addEventListener("click", () => {
   }
 });
 $("resetBtn").addEventListener("click", () => {
-  clearInterval(tick); phase = "idle"; idx = -1; fillTimer = false; keepAwake(false);
+  clearInterval(tick); cancelSounds(); phase = "idle"; idx = -1; fillTimer = false; keepAwake(false);
   try { speechSynthesis.cancel(); } catch (e) {}
   renderAll();
 });
@@ -1331,7 +1385,8 @@ $("vol").addEventListener("input", e => {
 $("vol").addEventListener("change", e => { e.target.value = state.vol; });
 $("pct").addEventListener("input", e => { state.pct = num(e.target, 0, 20, 2); save(); renderAll(); });
 $("pct").addEventListener("change", e => { e.target.value = trim(pctRate(), 2); });
-$("beepOn").addEventListener("change", e => { state.beep = e.target.checked; save(); });
+// Turning sounds on or off mid-step cancels or schedules the rest of the step.
+$("beepOn").addEventListener("change", e => { state.beep = e.target.checked; save(); if (phase === "running") scheduleStep(stepElapsed()); });
 $("speakOn").addEventListener("change", e => { state.speak = e.target.checked; save(); renderVoiceHint(); });
 // Sample button: plays each sound once so you can set the volume. Sound is
 // switched on just for the sample, then put back the way you had it.
@@ -1339,9 +1394,10 @@ $("testSound").addEventListener("click", () => {
   ensureAudio();
   if (!audio) return;
   const was = state.beep; state.beep = true;
+  // All ten cues are scheduled at once on the audio clock, one second apart.
   const seq = ["tick", "tick", "tick", "tick", "tick", "agitate", "tock", "tock", "tock", "tock"];
-  seq.forEach((k, i) => setTimeout(() => beep(k), i * 1000));
-  setTimeout(() => { state.beep = was; }, seq.length * 1000);
+  seq.forEach((k, i) => beep(k, i));
+  state.beep = was;
 });
 // Recovery button: wipe saved settings and start clean (finding #1).
 $("clearSaved").addEventListener("click", () => {
@@ -1358,8 +1414,21 @@ $("restoreBtn").addEventListener("click", () => {
   steps = KITS[state.kit].steps.map(d => ({ ...d })); save(); renderAll();
 });
 // When you come back to the page, ask again to keep the screen awake (browsers
-// drop the request when a page is hidden) and update the clock right away.
-document.addEventListener("visibilitychange", () => { if (!document.hidden && phase === "running") { wakeLock = null; keepAwake(true); update(); } });
+// drop the request when a page is hidden), wake the sound engine if the device
+// paused it, and update the clock right away (which also re-aligns the sounds).
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && phase === "running") {
+    wakeLock = null; keepAwake(true);
+    // If the device paused the sound engine while you were away (iPhones do), the
+    // cues still waiting would now play late by however long you were gone. Clear
+    // them, and once the engine runs again, schedule the rest from the current second.
+    if (audio && audio.state === "suspended") {
+      cancelSounds();
+      audio.resume().then(() => { if (phase === "running") scheduleStep(stepElapsed()); }).catch(() => {});
+    }
+    update();
+  }
+});
 
 // Show the switch in the saved position.
 function renderUnit() {

@@ -99,143 +99,144 @@
 98|Maintenir entre {99-102F}.
 99|Renouveler l'eau en continu.
 100|À tenir éloigné de la bouteille de révélateur.
-101|Maintenir à {106F}, à {d1F} près environ.
-102|Notice du Kodak C-41 Film Processing Kit (tableau petite cuve).
-103|Kodak ne donne pas de règle de réutilisation et indique que le révélateur préparé se garde environ 1 semaine. Règle courante utilisée : 2 % par film et par litre.
-104|Kodak : ajouter 30 s de révélateur pour pousser de 1 diaph. Pas de temps publié pour +2.
-105|Langue
-106|Laisser reposer.
-107|Laisser tremper.
-108|Enregistrer {{n}} film et recommencer
-109|Enregistrer {{n}} films et recommencer
-110|Passez à l'étape suivante.
-111|Passez au stabilisateur, ou suspendez pour sécher.
-112|Passez à : {{step}}.
-113|Nouveau bain
-114|Pas de temps de poussé dans la notice. Modifiez le temps de révélateur ci-dessous si vous devez pousser.
-115|Aucune étape
-116|Sans poussé
-117|Facultatif pour les films modernes.
-118|Facultatif.
-119|Facultatif. Kodak conseille 3 à 5 min si les négatifs sortent trop clairs.
-120|Pause
-121|En pause.
-122|Écouter : tics d'avertissement, signal de retournement, coups
-123|Versez le blanchiment.
-124|Versez le révélateur.
-125|Versez le rinçage final.
-126|Versez le fixateur.
-127|Versez le stabilisateur.
-128|Videz le blanchiment. Commencez le premier lavage.
-129|Videz le fixateur. Commencez le second lavage.
-130|Reversez le blanchiment dans sa bouteille.
-131|Reversez le blanchiment.
-132|Reversez le blanchiment. Versez le fixateur.
-133|Reversez le blix dans sa bouteille.
-134|Reversez le blix. Commencez le rinçage.
-135|Reversez le blix. Commencez le lavage.
-136|Reversez le révélateur dans sa bouteille.
-137|Reversez le révélateur dans sa bouteille. Versez le blix.
-138|Reversez le révélateur. Versez le blanchiment.
-139|Reversez le révélateur. Versez le blix.
-140|Reversez le révélateur. Versez le bain d'arrêt.
-141|Videz le révélateur. Versez le blanchiment.
-142|Reversez le fixateur dans sa bouteille.
-143|Reversez le fixateur. Passez directement au stabilisateur. Ne rincez pas à l'eau.
-144|Reversez le fixateur. Commencez le lavage.
-145|Reversez le bain d'arrêt.
-146|Prélavage
-147|Préchauffage
-148|Préchauffer la cuve avec de l'eau à {38C}.
-149|Prétrempage
-150|Préchauffage
-151|Préchauffer la cuve chargée à {38C}.
-152|Préchauffer avec de l'eau à {38C}.
-153|Prélavage
-154|Déroulement
-155|Poussé
-156|Poussé +{{stops}} : +{{extra}} = {{time}}
-157|Poussé +{{stops}} : × {{ratio}} ({{from}} → {{to}} selon le tableau du kit) = {{time}}
-158|Retrait du rem-jet
-159|Réinitialiser
-160|Repos. Prochaine agitation dans {{n}} s.
-161|Repos. Plus d'agitation pour cette étape.
-162|Rétablir les temps de base de ce kit
-163|Reprendre
-164|Rinçage
-165|Notice du Rollei Colorchem C-41 (RC11K).
-166|Rollei ne publie pas de temps de poussé. Modifiez le temps de révélateur ci-dessous si vous devez pousser.
-167|Tableau Rollei : 1–4, 5–8, 9–12 et 13–16 films par litre.
-168|Films déjà passés dans ce bain
-169|Films dans la cuve cette fois
-170|Films {{lo}}–{{hi}} du bain : +{{extra}} → {{time}}
-171|Films {{lo}}–{{hi}} du bain : pas de temps en plus
-172|Temp. ambiante
-173|Eau courante, ou changer toutes les 30 s.
-174|Eau courante, ou changer l'eau toutes les 30 s.
-175|Eau courante, ou remplir et vider 7 fois.
-176|Eau courante, ou remplir et vider la cuve 7 fois.
-177|Avec vos réglages : {{time}}.
-178|Même agitation que pour le révélateur.
-179|Comme le premier lavage.
-180|Annoncer les étapes à voix haute
-181|Blanchiment et fixateur séparés, rinçage final. Agitation Kodak en petite cuve : 30 s au début, puis 2 s toutes les 15 s dans le révélateur.
-182|Blanchiment et fixateur séparés. Blanchiment très court. Pas de lavage après le fixateur : le stabilisateur doit être le dernier bain du film.
-183|Selon le volume : {{pct}} % par film et par litre.
-184|Réglages
-185|Étape courte.
-186|Passer l'étape
-187|Étape passée. Appuyez sur Démarrer {{step}} quand vous êtes prêt.
-188|Laisser tremper 10 à 30 secondes.
-189|Laisser tremper à température ambiante.
-190|Certains réglages enregistrés étaient endommagés ou inattendus et ont été remis par défaut. Vérifiez le nombre de films et les temps des étapes.
-191|Sons pour l'agitation et la vidange
-192|Les annonces utilisent les voix installées sur cet appareil. Une langue sans voix installée reste muette.
-193|Stabilisateur
-194|Démarrer
-195|Commencez à vider
-196|Commencez à vider. Encore {{n}} s.
-197|Démarrer {{step}}
-198|Bain d'arrêt
-199|Unité de température
-200|Notice du kit Tetenal Colortec C-41 (tableau à {38C}).
-201|Tableau Tetenal : 1–4, 5–8, 9–12 et 13–16 films par litre.
-202|Tetenal : ajouter 30 s de révélateur par diaph poussé, à {38C}.
-203|Toute la bouteille, pas seulement ce que contient la cuve.
-204|Voici les temps de base du kit pour une chimie neuve. Touchez un temps pour le modifier, ou décochez une étape pour la sauter. Vos modifications sont enregistrées pour chaque kit. Les temps qui changent avec la réutilisation ou le poussé sont calculés à partir des réglages ci-dessus.
-205|Cet appareil n'a pas de voix pour cette langue : les annonces vocales sont désactivées. Les sons fonctionnent toujours.
-206|Ce passage dépasse la capacité du kit de {{cap}} films pour {{vol}} ml. Les résultats peuvent varier ; utilisez une chimie neuve pour les films importants.
-207|Le temps augmente avec la réutilisation.
-208|Le temps ne change pas avec la réutilisation.
-209|Volume total du bain (ml)
-210|Tiède
-211|Préchauffer la cuve à la température du procédé.
-212|Préchauffer la cuve.
-213|Eau tiède
-214|Eau tiède à la température du procédé.
-215|Lavage
-216|Vous avez dépassé la dernière ligne du tableau de réutilisation : le temps reste celui de la dernière ligne.
-217|Votre propre valeur. Changez le volume pour la réinitialiser.
-218|remplissages
-219|Eau à {106F}
-220|{{after}} Puis appuyez sur Démarrer {{step}}.
-221|{{kit}} · révélateur à {{temp}}
-222|{{n}} / {{cap}} films
-223|{{n}} minute
-224|{{n}} minutes
-225|{{n}} film
-226|{{n}} film × {{pct}} % = +{{add}} % → {{time}} × {{f}} = {{result}}
-227|{{n}} films
-228|{{n}} films × {{pct}} % = +{{add}} % → {{time}} × {{f}} = {{result}}
-229|{{n}} seconde
-230|{{n}} secondes
-231|{{step}} terminé
-232|{{step}} terminé. {{after}}
-233|{{step}} pour ce passage : {{time}} (base {{base}}, plus long à cause de la réutilisation).
-234|{{step}} pour ce passage : {{time}}.
-235|{{step}} minutes
-236|{{step}} nombre de remplissages
-237|{{step}} secondes
-238|{{step}}. Premier remplissage, laisser reposer {{time}}.
-239|{{step}}. {{n}} remplissages.
-240|Eau à ~{106F}
+101|Gardez le minuteur à l'écran pendant le passage. Les téléphones peuvent couper ses sons en arrière-plan ou écran verrouillé.
+102|Maintenir à {106F}, à {d1F} près environ.
+103|Notice du Kodak C-41 Film Processing Kit (tableau petite cuve).
+104|Kodak ne donne pas de règle de réutilisation et indique que le révélateur préparé se garde environ 1 semaine. Règle courante utilisée : 2 % par film et par litre.
+105|Kodak : ajouter 30 s de révélateur pour pousser de 1 diaph. Pas de temps publié pour +2.
+106|Langue
+107|Laisser reposer.
+108|Laisser tremper.
+109|Enregistrer {{n}} film et recommencer
+110|Enregistrer {{n}} films et recommencer
+111|Passez à l'étape suivante.
+112|Passez au stabilisateur, ou suspendez pour sécher.
+113|Passez à : {{step}}.
+114|Nouveau bain
+115|Pas de temps de poussé dans la notice. Modifiez le temps de révélateur ci-dessous si vous devez pousser.
+116|Aucune étape
+117|Sans poussé
+118|Facultatif pour les films modernes.
+119|Facultatif.
+120|Facultatif. Kodak conseille 3 à 5 min si les négatifs sortent trop clairs.
+121|Pause
+122|En pause.
+123|Écouter : tics d'avertissement, signal de retournement, coups
+124|Versez le blanchiment.
+125|Versez le révélateur.
+126|Versez le rinçage final.
+127|Versez le fixateur.
+128|Versez le stabilisateur.
+129|Videz le blanchiment. Commencez le premier lavage.
+130|Videz le fixateur. Commencez le second lavage.
+131|Reversez le blanchiment dans sa bouteille.
+132|Reversez le blanchiment.
+133|Reversez le blanchiment. Versez le fixateur.
+134|Reversez le blix dans sa bouteille.
+135|Reversez le blix. Commencez le rinçage.
+136|Reversez le blix. Commencez le lavage.
+137|Reversez le révélateur dans sa bouteille.
+138|Reversez le révélateur dans sa bouteille. Versez le blix.
+139|Reversez le révélateur. Versez le blanchiment.
+140|Reversez le révélateur. Versez le blix.
+141|Reversez le révélateur. Versez le bain d'arrêt.
+142|Videz le révélateur. Versez le blanchiment.
+143|Reversez le fixateur dans sa bouteille.
+144|Reversez le fixateur. Passez directement au stabilisateur. Ne rincez pas à l'eau.
+145|Reversez le fixateur. Commencez le lavage.
+146|Reversez le bain d'arrêt.
+147|Prélavage
+148|Préchauffage
+149|Préchauffer la cuve avec de l'eau à {38C}.
+150|Prétrempage
+151|Préchauffage
+152|Préchauffer la cuve chargée à {38C}.
+153|Préchauffer avec de l'eau à {38C}.
+154|Prélavage
+155|Déroulement
+156|Poussé
+157|Poussé +{{stops}} : +{{extra}} = {{time}}
+158|Poussé +{{stops}} : × {{ratio}} ({{from}} → {{to}} selon le tableau du kit) = {{time}}
+159|Retrait du rem-jet
+160|Réinitialiser
+161|Repos. Prochaine agitation dans {{n}} s.
+162|Repos. Plus d'agitation pour cette étape.
+163|Rétablir les temps de base de ce kit
+164|Reprendre
+165|Rinçage
+166|Notice du Rollei Colorchem C-41 (RC11K).
+167|Rollei ne publie pas de temps de poussé. Modifiez le temps de révélateur ci-dessous si vous devez pousser.
+168|Tableau Rollei : 1–4, 5–8, 9–12 et 13–16 films par litre.
+169|Films déjà passés dans ce bain
+170|Films dans la cuve cette fois
+171|Films {{lo}}–{{hi}} du bain : +{{extra}} → {{time}}
+172|Films {{lo}}–{{hi}} du bain : pas de temps en plus
+173|Temp. ambiante
+174|Eau courante, ou changer toutes les 30 s.
+175|Eau courante, ou changer l'eau toutes les 30 s.
+176|Eau courante, ou remplir et vider 7 fois.
+177|Eau courante, ou remplir et vider la cuve 7 fois.
+178|Avec vos réglages : {{time}}.
+179|Même agitation que pour le révélateur.
+180|Comme le premier lavage.
+181|Annoncer les étapes à voix haute
+182|Blanchiment et fixateur séparés, rinçage final. Agitation Kodak en petite cuve : 30 s au début, puis 2 s toutes les 15 s dans le révélateur.
+183|Blanchiment et fixateur séparés. Blanchiment très court. Pas de lavage après le fixateur : le stabilisateur doit être le dernier bain du film.
+184|Selon le volume : {{pct}} % par film et par litre.
+185|Réglages
+186|Étape courte.
+187|Passer l'étape
+188|Étape passée. Appuyez sur Démarrer {{step}} quand vous êtes prêt.
+189|Laisser tremper 10 à 30 secondes.
+190|Laisser tremper à température ambiante.
+191|Certains réglages enregistrés étaient endommagés ou inattendus et ont été remis par défaut. Vérifiez le nombre de films et les temps des étapes.
+192|Sons pour l'agitation et la vidange
+193|Les annonces utilisent les voix installées sur cet appareil. Une langue sans voix installée reste muette.
+194|Stabilisateur
+195|Démarrer
+196|Commencez à vider
+197|Commencez à vider. Encore {{n}} s.
+198|Démarrer {{step}}
+199|Bain d'arrêt
+200|Unité de température
+201|Notice du kit Tetenal Colortec C-41 (tableau à {38C}).
+202|Tableau Tetenal : 1–4, 5–8, 9–12 et 13–16 films par litre.
+203|Tetenal : ajouter 30 s de révélateur par diaph poussé, à {38C}.
+204|Toute la bouteille, pas seulement ce que contient la cuve.
+205|Voici les temps de base du kit pour une chimie neuve. Touchez un temps pour le modifier, ou décochez une étape pour la sauter. Vos modifications sont enregistrées pour chaque kit. Les temps qui changent avec la réutilisation ou le poussé sont calculés à partir des réglages ci-dessus.
+206|Cet appareil n'a pas de voix pour cette langue : les annonces vocales sont désactivées. Les sons fonctionnent toujours.
+207|Ce passage dépasse la capacité du kit de {{cap}} films pour {{vol}} ml. Les résultats peuvent varier ; utilisez une chimie neuve pour les films importants.
+208|Le temps augmente avec la réutilisation.
+209|Le temps ne change pas avec la réutilisation.
+210|Volume total du bain (ml)
+211|Tiède
+212|Préchauffer la cuve à la température du procédé.
+213|Préchauffer la cuve.
+214|Eau tiède
+215|Eau tiède à la température du procédé.
+216|Lavage
+217|Vous avez dépassé la dernière ligne du tableau de réutilisation : le temps reste celui de la dernière ligne.
+218|Votre propre valeur. Changez le volume pour la réinitialiser.
+219|remplissages
+220|Eau à {106F}
+221|{{after}} Puis appuyez sur Démarrer {{step}}.
+222|{{kit}} · révélateur à {{temp}}
+223|{{n}} / {{cap}} films
+224|{{n}} minute
+225|{{n}} minutes
+226|{{n}} film
+227|{{n}} film × {{pct}} % = +{{add}} % → {{time}} × {{f}} = {{result}}
+228|{{n}} films
+229|{{n}} films × {{pct}} % = +{{add}} % → {{time}} × {{f}} = {{result}}
+230|{{n}} seconde
+231|{{n}} secondes
+232|{{step}} terminé
+233|{{step}} terminé. {{after}}
+234|{{step}} pour ce passage : {{time}} (base {{base}}, plus long à cause de la réutilisation).
+235|{{step}} pour ce passage : {{time}}.
+236|{{step}} minutes
+237|{{step}} nombre de remplissages
+238|{{step}} secondes
+239|{{step}}. Premier remplissage, laisser reposer {{time}}.
+240|{{step}}. {{n}} remplissages.
+241|Eau à ~{106F}

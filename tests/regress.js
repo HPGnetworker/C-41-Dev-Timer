@@ -9,10 +9,14 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   const dom = new JSDOM(fs.readFileSync(file, "utf8"), { runScripts: "dangerously", pretendToBeVisual: true, url: "https://example.org/", virtualConsole: vc,
     beforeParse(w) {
       w.Date.now = () => now;
-      // fake audio: record each tone's starting frequency
-      w.AudioContext = function () { return { state: "running", currentTime: 0, destination: {}, resume: async () => {},
-        createOscillator() { const o = { type: "", frequency: { setValueAtTime(f) { o.f = f; }, exponentialRampToValueAtTime() {} }, connect: g => g, start() { sounds.push([Math.round((now - t0) / 1000), o.f]); }, stop() {} }; return o; },
-        createGain() { return { gain: { setValueAtTime() {}, exponentialRampToValueAtTime() {} }, connect: x => x }; } }; };
+      // Fake sound engine. Its clock follows the fake time, like a real one. Each tone
+      // is recorded with the second of the step it is scheduled for (relative to t0),
+      // and tones that get cancelled before they play are marked so they're left out.
+      w.AudioContext = function () { return { state: "running", get currentTime() { return (now - 1e12) / 1000; }, destination: {}, resume: async () => {},
+        createOscillator() { const o = { type: "", frequency: { setValueAtTime(f) { if (o.f === undefined) o.f = f; }, exponentialRampToValueAtTime() {} }, connect: g => g,
+          start(when) { o.rec = [Math.floor(when - 0.05 - (t0 - 1e12) / 1000 + 1e-6), o.f, (now - 1e12) / 1000]; sounds.push(o.rec); },
+          stop(when) { if (when === undefined && o.rec && o.rec[0] + (t0 - 1e12) / 1000 > (now - 1e12) / 1000) o.rec.cancelled = true; } }; return o; },
+        createGain() { return { gain: { setValueAtTime() {}, exponentialRampToValueAtTime() {} }, connect: x => x, disconnect() {} }; } }; };
       w.speechSynthesis = { cancel() {}, speak() {} }; w.SpeechSynthesisUtterance = function (t) { this.t = t; };
     } });
   const w = dom.window, d = w.document, $ = id => d.getElementById("c41t-" + id);
@@ -41,11 +45,25 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   expect("then fill 2 of 3", $("digits").textContent, "2/3");
   click("mainBtn"); click("mainBtn");
   expect("then developer is next", $("stepName").textContent, "Developer");
-  click("mainBtn"); t0 = now; sounds.length = 0;
+  sounds.length = 0; t0 = now; click("mainBtn");
+  const scheduledAtStart = sounds.length;
   for (let s = 1; s <= 35; s++) { now = t0 + s * 1000; await sleep(120); }
-  const kind = f => f === 2400 ? "tick" : f === 420 ? "knock" : f === 880 ? "tone" : String(f);
-  const pattern = sounds.map(([t, f]) => t + ":" + kind(f)).filter((x, i, a) => a.indexOf(x) === i).join(" ");
-  expect("developer sound pattern", pattern, "1:knock 2:knock 3:knock 4:knock 5:knock 6:knock 7:knock 8:knock 9:knock 25:tick 26:tick 27:tick 28:tick 29:tick 30:tone 31:knock 32:knock 33:knock 34:knock");
+  const kind = f => f === 2400 ? "tick" : f === 420 ? "knock" : f === 880 ? "tone" : f === 660 ? "drain" : f === 1046 ? "end" : String(f);
+  const live = () => sounds.filter(x => !x.cancelled);
+  const pat = (from, to) => live().filter(([t]) => t >= from && t <= to).map(([t, f]) => t + ":" + kind(f)).filter((x, i, a) => a.indexOf(x) === i).join(" ");
+  expect("developer sound pattern", pat(0, 34), "0:tone 1:knock 2:knock 3:knock 4:knock 5:knock 6:knock 7:knock 8:knock 9:knock 25:tick 26:tick 27:tick 28:tick 29:tick 30:tone 31:knock 32:knock 33:knock 34:knock");
+  // Throttling: the whole step's cues must be on the audio clock the moment it starts,
+  // not created later by page timers. 3:00 developer: drain at 2:50, end at 3:00.
+  expect("whole step scheduled at start", scheduledAtStart > 40 && sounds.slice(0, scheduledAtStart).some(([t, f]) => t === 180 && f === 1046), true);
+  expect("pour-out and end cues", pat(170, 180), "170:drain 180:end");
+  expect("no extra sounds created while the step runs", sounds.length, scheduledAtStart);
+  // Pause cancels what's waiting; resume schedules the rest from where it stopped.
+  click("mainBtn");   // pause at 0:35
+  expect("pause cancels waiting cues", live().filter(([t]) => t > 35).length, 0);
+  now += 60000; await sleep(150);   // paused for a minute
+  t0 += 60000; click("mainBtn");     // resume: the step's second 35 is now
+  expect("resume reschedules from 0:35", pat(36, 70), "55:tick 56:tick 57:tick 58:tick 59:tick 60:tone 61:knock 62:knock 63:knock 64:knock");
+  expect("resume keeps the end at 3:00", pat(180, 180), "180:end");
   click("resetBtn");
   // clear saved settings button
   set("prevRolls", "12"); click("clearSaved");
@@ -55,6 +73,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   expect("source link opens safely", a.getAttribute("rel") + " / " + a.getAttribute("target"), "noopener noreferrer / _blank");
   checks.forEach(([l, r]) => console.log(r === "ok" ? "  ok  " : "  !!  ", l, r === "ok" ? "" : r));
   console.log("errors:", errs.length ? errs : "none");
-  console.log(checks.every(c => c[1] === "ok") && !errs.length ? "ALL PASSED" : "SOMETHING FAILED");
+  const passed = checks.every(c => c[1] === "ok") && !errs.length;
+  console.log(passed ? "ALL PASSED" : "SOMETHING FAILED");
+  if (!passed) process.exitCode = 1;
   w.close();
 })();

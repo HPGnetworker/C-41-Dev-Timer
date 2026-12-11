@@ -99,143 +99,144 @@
 98|Bei {99-102F} halten.
 99|Wasser fortlaufend wechseln.
 100|Von der Entwicklerflasche fernhalten.
-101|Auf etwa {d1F} genau bei {106F} halten.
-102|Anleitung des Kodak C-41 Film Processing Kit (Tabelle für Kleintanks).
-103|Kodak nennt keine Regel zur Wiederverwendung und gibt für angesetzten Entwickler etwa 1 Woche Haltbarkeit an. Verwendet wird die übliche Regel: 2 % pro Film und Liter.
-104|Kodak: Für +1 Blende 30 s Entwicklerzeit hinzufügen. Keine Zeit für +2 angegeben.
-105|Sprache
-106|Ruhen lassen.
-107|Einwirken lassen.
-108|{{n}} Film eintragen und neu beginnen
-109|{{n}} Filme eintragen und neu beginnen
-110|Weiter zum nächsten Schritt.
-111|Weiter zum Stabilisierbad oder zum Trocknen aufhängen.
-112|Weiter zu: {{step}}.
-113|Neuer Ansatz
-114|Keine Push-Zeiten im Kitblatt. Für Push die Entwicklerzeit unten anpassen.
-115|Keine Schritte
-116|Ohne Push
-117|Optional bei modernen Filmen.
-118|Optional.
-119|Optional. Kodak empfiehlt 3 bis 5 Min., wenn die Negative zu dünn werden.
-120|Pause
-121|Pausiert.
-122|Probe abspielen: Vorwarn-Ticks, Kippsignal, Klopfen
-123|Bleichbad einfüllen.
-124|Entwickler einfüllen.
-125|Schlussspülung einfüllen.
-126|Fixierer einfüllen.
-127|Stabilisierbad einfüllen.
-128|Bleichbad ausgießen. Erste Wässerung starten.
-129|Fixierer ausgießen. Zweite Wässerung starten.
-130|Bleichbad in seine Flasche zurückgießen.
-131|Bleichbad zurückgießen.
-132|Bleichbad zurückgießen. Fixierer einfüllen.
-133|Bleichfixierer in seine Flasche zurückgießen.
-134|Bleichfixierer zurückgießen. Spülung starten.
-135|Bleichfixierer zurückgießen. Wässerung starten.
-136|Entwickler in seine Flasche zurückgießen.
-137|Entwickler in seine Flasche zurückgießen. Bleichfixierer einfüllen.
-138|Entwickler zurückgießen. Bleichbad einfüllen.
-139|Entwickler zurückgießen. Bleichfixierer einfüllen.
-140|Entwickler zurückgießen. Stoppbad einfüllen.
-141|Entwickler ausgießen. Bleichbad einfüllen.
-142|Fixierer in seine Flasche zurückgießen.
-143|Fixierer zurückgießen. Direkt ins Stabilisierbad. Nicht mit Wasser spülen.
-144|Fixierer zurückgießen. Wässerung starten.
-145|Stoppbad zurückgießen.
-146|Vorwässerung
-147|Vorwärmen
-148|Tank mit Wasser von {38C} vorwärmen.
-149|Vorwässern
-150|Vorwärmen
-151|Den beladenen Tank bei {38C} vorwärmen.
-152|Mit Wasser von {38C} vorwärmen.
-153|Vorwässerung
-154|Ablauf
-155|Push
-156|Push +{{stops}}: +{{extra}} = {{time}}
-157|Push +{{stops}}: × {{ratio}} ({{from}} → {{to}} laut Kit-Tabelle) = {{time}}
-158|Remjet-Entfernung
-159|Zurücksetzen
-160|Ruhen. Nächstes Kippen in {{n}} s.
-161|Ruhen. In diesem Schritt kein Kippen mehr.
-162|Grundzeiten dieses Kits wiederherstellen
-163|Fortsetzen
-164|Spülen
-165|Bedienungsanleitung Rollei Colorchem C-41 (RC11K).
-166|Rollei veröffentlicht keine Push-Zeiten. Für Push die Entwicklerzeit unten anpassen.
-167|Rollei-Tabelle: 1–4, 5–8, 9–12 und 13–16 Filme pro Liter.
-168|Bereits entwickelte Filme in diesem Ansatz
-169|Filme im Tank bei diesem Durchgang
-170|Filme {{lo}}–{{hi}} des Ansatzes: +{{extra}} → {{time}}
-171|Filme {{lo}}–{{hi}} des Ansatzes: keine Zusatzzeit
-172|Raumtemperatur
-173|Fließendes Wasser oder alle 30 s wechseln.
-174|Fließendes Wasser oder das Wasser alle 30 s wechseln.
-175|Fließendes Wasser oder 7-mal füllen und leeren.
-176|Fließendes Wasser oder den Tank 7-mal füllen und leeren.
-177|Mit diesen Einstellungen: {{time}}.
-178|Gleiches Kippen wie beim Entwickler.
-179|Wie die erste Wässerung.
-180|Schrittnamen ansagen
-181|Bleichbad und Fixierer getrennt, Schlussspülung. Kodak-Kippschema für Kleintanks: 30 s zu Beginn, dann im Entwickler alle 15 s für 2 s.
-182|Bleichbad und Fixierer getrennt. Sehr kurzes Bleichbad. Nach dem Fixierer nicht wässern: Das Stabilisierbad muss das Letzte auf dem Film sein.
-183|Aus dem Volumen: {{pct}} % pro Film und Liter.
-184|Einstellungen
-185|Kurzer Schritt.
-186|Schritt überspringen
-187|Übersprungen. Wenn bereit, {{step}} starten.
-188|10 bis 30 Sekunden einwirken lassen.
-189|Bei Raumtemperatur einwirken lassen.
-190|Einige gespeicherte Einstellungen waren beschädigt oder unerwartet und wurden auf Standardwerte zurückgesetzt. Bitte Filmzahl und Schrittzeiten prüfen.
-191|Signaltöne für Kippen und Ausgießen
-192|Ansagen nutzen die auf diesem Gerät installierten Stimmen. Sprachen ohne installierte Stimme bleiben stumm.
-193|Stabilisierbad
-194|Start
-195|Ausgießen beginnen
-196|Ausgießen beginnen. Noch {{n}} s.
-197|{{step}} starten
-198|Stoppbad
-199|Temperatureinheit
-200|Anleitung des Tetenal Colortec C-41 Kits (Tabelle für {38C}).
-201|Tetenal-Tabelle: 1–4, 5–8, 9–12 und 13–16 Filme pro Liter.
-202|Tetenal: pro Blende 30 s Entwicklerzeit hinzufügen, bei {38C}.
-203|Die ganze Flasche, nicht nur die Tankfüllung.
-204|Das sind die Grundzeiten des Kits für frische Chemie. Zum Ändern antippen, oder abwählen, um einen Schritt auszulassen. Änderungen werden pro Kit gespeichert. Zeiten, die sich durch Wiederverwendung oder Push ändern, werden aus den Einstellungen oben berechnet.
-205|Dieses Gerät hat keine Stimme für diese Sprache, daher sind die Ansagen aus. Signaltöne funktionieren weiter.
-206|Mit diesem Durchgang überschreitet der Ansatz die Kit-Angabe von {{cap}} Filmen für {{vol}} ml. Ergebnisse können abweichen; für wichtige Filme frische Chemie verwenden.
-207|Zeit steigt bei Wiederverwendung.
-208|Zeit bleibt bei Wiederverwendung gleich.
-209|Gesamtvolumen des Ansatzes (ml)
-210|Warm
-211|Tank auf Prozesstemperatur vorwärmen.
-212|Tank vorwärmen.
-213|Warmes Wasser
-214|Warmes Wasser mit Prozesstemperatur.
-215|Wässerung
-216|Die letzte Zeile der Wiederverwendungstabelle ist überschritten, daher bleibt die Zeit auf der letzten Zeile.
-217|Eigener Wert. Volumen ändern, um ihn zurückzusetzen.
-218|Füllungen
-219|Wasser {106F}
-220|{{after}} Dann {{step}} starten.
-221|{{kit}} · Entwickler bei {{temp}}
-222|{{n}} / {{cap}} Filme
-223|{{n}} Minute
-224|{{n}} Minuten
-225|{{n}} Film
-226|{{n}} Film × {{pct}} % = +{{add}} % → {{time}} × {{f}} = {{result}}
-227|{{n}} Filme
-228|{{n}} Filme × {{pct}} % = +{{add}} % → {{time}} × {{f}} = {{result}}
-229|{{n}} Sekunde
-230|{{n}} Sekunden
-231|{{step}} fertig
-232|{{step}} fertig. {{after}}
-233|{{step}} für diesen Durchgang: {{time}} (Grundzeit {{base}}, länger durch Wiederverwendung).
-234|{{step}} für diesen Durchgang: {{time}}.
-235|{{step}} Minuten
-236|{{step}} Anzahl Füllungen
-237|{{step}} Sekunden
-238|{{step}}. Erste Füllung {{time}} stehen lassen.
-239|{{step}}. {{n}} Füllungen.
-240|Wasser ~{106F}
+101|Den Timer während des Durchgangs auf dem Bildschirm lassen. Smartphones können die Töne im Hintergrund oder bei gesperrtem Bildschirm anhalten.
+102|Auf etwa {d1F} genau bei {106F} halten.
+103|Anleitung des Kodak C-41 Film Processing Kit (Tabelle für Kleintanks).
+104|Kodak nennt keine Regel zur Wiederverwendung und gibt für angesetzten Entwickler etwa 1 Woche Haltbarkeit an. Verwendet wird die übliche Regel: 2 % pro Film und Liter.
+105|Kodak: Für +1 Blende 30 s Entwicklerzeit hinzufügen. Keine Zeit für +2 angegeben.
+106|Sprache
+107|Ruhen lassen.
+108|Einwirken lassen.
+109|{{n}} Film eintragen und neu beginnen
+110|{{n}} Filme eintragen und neu beginnen
+111|Weiter zum nächsten Schritt.
+112|Weiter zum Stabilisierbad oder zum Trocknen aufhängen.
+113|Weiter zu: {{step}}.
+114|Neuer Ansatz
+115|Keine Push-Zeiten im Kitblatt. Für Push die Entwicklerzeit unten anpassen.
+116|Keine Schritte
+117|Ohne Push
+118|Optional bei modernen Filmen.
+119|Optional.
+120|Optional. Kodak empfiehlt 3 bis 5 Min., wenn die Negative zu dünn werden.
+121|Pause
+122|Pausiert.
+123|Probe abspielen: Vorwarn-Ticks, Kippsignal, Klopfen
+124|Bleichbad einfüllen.
+125|Entwickler einfüllen.
+126|Schlussspülung einfüllen.
+127|Fixierer einfüllen.
+128|Stabilisierbad einfüllen.
+129|Bleichbad ausgießen. Erste Wässerung starten.
+130|Fixierer ausgießen. Zweite Wässerung starten.
+131|Bleichbad in seine Flasche zurückgießen.
+132|Bleichbad zurückgießen.
+133|Bleichbad zurückgießen. Fixierer einfüllen.
+134|Bleichfixierer in seine Flasche zurückgießen.
+135|Bleichfixierer zurückgießen. Spülung starten.
+136|Bleichfixierer zurückgießen. Wässerung starten.
+137|Entwickler in seine Flasche zurückgießen.
+138|Entwickler in seine Flasche zurückgießen. Bleichfixierer einfüllen.
+139|Entwickler zurückgießen. Bleichbad einfüllen.
+140|Entwickler zurückgießen. Bleichfixierer einfüllen.
+141|Entwickler zurückgießen. Stoppbad einfüllen.
+142|Entwickler ausgießen. Bleichbad einfüllen.
+143|Fixierer in seine Flasche zurückgießen.
+144|Fixierer zurückgießen. Direkt ins Stabilisierbad. Nicht mit Wasser spülen.
+145|Fixierer zurückgießen. Wässerung starten.
+146|Stoppbad zurückgießen.
+147|Vorwässerung
+148|Vorwärmen
+149|Tank mit Wasser von {38C} vorwärmen.
+150|Vorwässern
+151|Vorwärmen
+152|Den beladenen Tank bei {38C} vorwärmen.
+153|Mit Wasser von {38C} vorwärmen.
+154|Vorwässerung
+155|Ablauf
+156|Push
+157|Push +{{stops}}: +{{extra}} = {{time}}
+158|Push +{{stops}}: × {{ratio}} ({{from}} → {{to}} laut Kit-Tabelle) = {{time}}
+159|Remjet-Entfernung
+160|Zurücksetzen
+161|Ruhen. Nächstes Kippen in {{n}} s.
+162|Ruhen. In diesem Schritt kein Kippen mehr.
+163|Grundzeiten dieses Kits wiederherstellen
+164|Fortsetzen
+165|Spülen
+166|Bedienungsanleitung Rollei Colorchem C-41 (RC11K).
+167|Rollei veröffentlicht keine Push-Zeiten. Für Push die Entwicklerzeit unten anpassen.
+168|Rollei-Tabelle: 1–4, 5–8, 9–12 und 13–16 Filme pro Liter.
+169|Bereits entwickelte Filme in diesem Ansatz
+170|Filme im Tank bei diesem Durchgang
+171|Filme {{lo}}–{{hi}} des Ansatzes: +{{extra}} → {{time}}
+172|Filme {{lo}}–{{hi}} des Ansatzes: keine Zusatzzeit
+173|Raumtemperatur
+174|Fließendes Wasser oder alle 30 s wechseln.
+175|Fließendes Wasser oder das Wasser alle 30 s wechseln.
+176|Fließendes Wasser oder 7-mal füllen und leeren.
+177|Fließendes Wasser oder den Tank 7-mal füllen und leeren.
+178|Mit diesen Einstellungen: {{time}}.
+179|Gleiches Kippen wie beim Entwickler.
+180|Wie die erste Wässerung.
+181|Schrittnamen ansagen
+182|Bleichbad und Fixierer getrennt, Schlussspülung. Kodak-Kippschema für Kleintanks: 30 s zu Beginn, dann im Entwickler alle 15 s für 2 s.
+183|Bleichbad und Fixierer getrennt. Sehr kurzes Bleichbad. Nach dem Fixierer nicht wässern: Das Stabilisierbad muss das Letzte auf dem Film sein.
+184|Aus dem Volumen: {{pct}} % pro Film und Liter.
+185|Einstellungen
+186|Kurzer Schritt.
+187|Schritt überspringen
+188|Übersprungen. Wenn bereit, {{step}} starten.
+189|10 bis 30 Sekunden einwirken lassen.
+190|Bei Raumtemperatur einwirken lassen.
+191|Einige gespeicherte Einstellungen waren beschädigt oder unerwartet und wurden auf Standardwerte zurückgesetzt. Bitte Filmzahl und Schrittzeiten prüfen.
+192|Signaltöne für Kippen und Ausgießen
+193|Ansagen nutzen die auf diesem Gerät installierten Stimmen. Sprachen ohne installierte Stimme bleiben stumm.
+194|Stabilisierbad
+195|Start
+196|Ausgießen beginnen
+197|Ausgießen beginnen. Noch {{n}} s.
+198|{{step}} starten
+199|Stoppbad
+200|Temperatureinheit
+201|Anleitung des Tetenal Colortec C-41 Kits (Tabelle für {38C}).
+202|Tetenal-Tabelle: 1–4, 5–8, 9–12 und 13–16 Filme pro Liter.
+203|Tetenal: pro Blende 30 s Entwicklerzeit hinzufügen, bei {38C}.
+204|Die ganze Flasche, nicht nur die Tankfüllung.
+205|Das sind die Grundzeiten des Kits für frische Chemie. Zum Ändern antippen, oder abwählen, um einen Schritt auszulassen. Änderungen werden pro Kit gespeichert. Zeiten, die sich durch Wiederverwendung oder Push ändern, werden aus den Einstellungen oben berechnet.
+206|Dieses Gerät hat keine Stimme für diese Sprache, daher sind die Ansagen aus. Signaltöne funktionieren weiter.
+207|Mit diesem Durchgang überschreitet der Ansatz die Kit-Angabe von {{cap}} Filmen für {{vol}} ml. Ergebnisse können abweichen; für wichtige Filme frische Chemie verwenden.
+208|Zeit steigt bei Wiederverwendung.
+209|Zeit bleibt bei Wiederverwendung gleich.
+210|Gesamtvolumen des Ansatzes (ml)
+211|Warm
+212|Tank auf Prozesstemperatur vorwärmen.
+213|Tank vorwärmen.
+214|Warmes Wasser
+215|Warmes Wasser mit Prozesstemperatur.
+216|Wässerung
+217|Die letzte Zeile der Wiederverwendungstabelle ist überschritten, daher bleibt die Zeit auf der letzten Zeile.
+218|Eigener Wert. Volumen ändern, um ihn zurückzusetzen.
+219|Füllungen
+220|Wasser {106F}
+221|{{after}} Dann {{step}} starten.
+222|{{kit}} · Entwickler bei {{temp}}
+223|{{n}} / {{cap}} Filme
+224|{{n}} Minute
+225|{{n}} Minuten
+226|{{n}} Film
+227|{{n}} Film × {{pct}} % = +{{add}} % → {{time}} × {{f}} = {{result}}
+228|{{n}} Filme
+229|{{n}} Filme × {{pct}} % = +{{add}} % → {{time}} × {{f}} = {{result}}
+230|{{n}} Sekunde
+231|{{n}} Sekunden
+232|{{step}} fertig
+233|{{step}} fertig. {{after}}
+234|{{step}} für diesen Durchgang: {{time}} (Grundzeit {{base}}, länger durch Wiederverwendung).
+235|{{step}} für diesen Durchgang: {{time}}.
+236|{{step}} Minuten
+237|{{step}} Anzahl Füllungen
+238|{{step}} Sekunden
+239|{{step}}. Erste Füllung {{time}} stehen lassen.
+240|{{step}}. {{n}} Füllungen.
+241|Wasser ~{106F}

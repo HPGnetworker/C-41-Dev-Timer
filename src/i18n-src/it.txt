@@ -99,143 +99,144 @@
 98|Mantenere tra {99-102F}.
 99|Continuare a cambiare l'acqua.
 100|Tenerla lontana dalla bottiglia dello sviluppo.
-101|Mantenere a {106F}, entro circa {d1F}.
-102|Foglio istruzioni del Kodak C-41 Film Processing Kit (tabella per tank piccola).
-103|Kodak non dà una regola per il riuso e indica che lo sviluppo preparato dura circa 1 settimana. Si usa la regola comune: 2% per rullino per litro.
-104|Kodak: aggiungi 30 s di sviluppo per tirare di 1 stop. Nessun tempo pubblicato per +2.
-105|Lingua
-106|Lasciare riposare.
-107|Lasciare in bagno.
-108|Registra {{n}} rullino e ricomincia
-109|Registra {{n}} rullini e ricomincia
-110|Passa al passaggio successivo.
-111|Passa allo stabilizzatore, oppure appendi ad asciugare.
-112|Passa a: {{step}}.
-113|Nuovo bagno
-114|Nessun tempo di tiraggio nella scheda del kit. Modifica qui sotto il tempo di sviluppo se devi tirare.
-115|Nessun passaggio
-116|Senza tiraggio
-117|Facoltativo con le pellicole moderne.
-118|Facoltativo.
-119|Facoltativo. Kodak consiglia 3–5 min se i negativi risultano poco densi.
-120|Pausa
-121|In pausa.
-122|Ascolta: tic di avviso, segnale di capovolgimento, colpi
-123|Versa la sbianca.
-124|Versa lo sviluppo.
-125|Versa il risciacquo finale.
-126|Versa il fissaggio.
-127|Versa lo stabilizzatore.
-128|Svuota la sbianca. Inizia il primo lavaggio.
-129|Svuota il fissaggio. Inizia il secondo lavaggio.
-130|Rimetti la sbianca nella sua bottiglia.
-131|Rimetti la sbianca nella bottiglia.
-132|Rimetti la sbianca nella bottiglia. Versa il fissaggio.
-133|Rimetti lo sbianca-fissaggio nella sua bottiglia.
-134|Rimetti lo sbianca-fissaggio nella bottiglia. Inizia il risciacquo.
-135|Rimetti lo sbianca-fissaggio nella bottiglia. Inizia il lavaggio.
-136|Rimetti lo sviluppo nella sua bottiglia.
-137|Rimetti lo sviluppo nella sua bottiglia. Versa lo sbianca-fissaggio.
-138|Rimetti lo sviluppo nella bottiglia. Versa la sbianca.
-139|Rimetti lo sviluppo nella bottiglia. Versa lo sbianca-fissaggio.
-140|Rimetti lo sviluppo nella bottiglia. Versa il bagno di arresto.
-141|Svuota lo sviluppo. Versa la sbianca.
-142|Rimetti il fissaggio nella sua bottiglia.
-143|Rimetti il fissaggio nella bottiglia. Passa subito allo stabilizzatore. Non risciacquare in acqua.
-144|Rimetti il fissaggio nella bottiglia. Inizia il lavaggio.
-145|Rimetti il bagno di arresto nella bottiglia.
-146|Prelavaggio
-147|Preriscaldamento
-148|Preriscaldare la tank con acqua a {38C}.
-149|Prebagno
-150|Preriscaldamento
-151|Preriscaldare la tank caricata a {38C}.
-152|Preriscaldare con acqua a {38C}.
-153|Prelavaggio
-154|Procedimento
-155|Tiraggio
-156|Tiraggio +{{stops}}: +{{extra}} = {{time}}
-157|Tiraggio +{{stops}}: × {{ratio}} ({{from}} → {{to}} nella tabella del kit) = {{time}}
-158|Rimozione del remjet
-159|Azzera
-160|Riposo. Prossima agitazione tra {{n}} s.
-161|Riposo. Nessuna altra agitazione in questo passaggio.
-162|Ripristina i tempi base di questo kit
-163|Riprendi
-164|Risciacquo
-165|Manuale del Rollei Colorchem C-41 (RC11K).
-166|Rollei non pubblica tempi di tiraggio. Modifica qui sotto il tempo di sviluppo se devi tirare.
-167|Tabella Rollei: 1–4, 5–8, 9–12 e 13–16 rullini per litro.
-168|Rullini già passati in questo bagno
-169|Rullini nella tank questa volta
-170|Rullini {{lo}}–{{hi}} del bagno: +{{extra}} → {{time}}
-171|Rullini {{lo}}–{{hi}} del bagno: nessun tempo in più
-172|Temp. ambiente
-173|Acqua corrente o cambiare ogni 30 s.
-174|Acqua corrente o cambiare l'acqua ogni 30 s.
-175|Acqua corrente o riempire e svuotare 7 volte.
-176|Acqua corrente o riempire e svuotare la tank 7 volte.
-177|Con le tue impostazioni: {{time}}.
-178|Stessa agitazione dello sviluppo.
-179|Come il primo lavaggio.
-180|Leggi ad alta voce i passaggi
-181|Sbianca e fissaggio separati, risciacquo finale. Agitazione Kodak per tank piccola: 30 s all'inizio, poi 2 s ogni 15 s nello sviluppo.
-182|Sbianca e fissaggio separati. Sbianca molto breve. Niente lavaggio dopo il fissaggio: lo stabilizzatore deve essere l'ultima cosa sulla pellicola.
-183|Dal volume: {{pct}}% per rullino per litro.
-184|Impostazioni
-185|Passaggio breve.
-186|Salta passaggio
-187|Passaggio saltato. Premi Avvia {{step}} quando sei pronto.
-188|Bagno da 10 a 30 secondi.
-189|Bagno a temperatura ambiente.
-190|Alcune impostazioni salvate erano danneggiate o inattese e sono state riportate ai valori predefiniti. Controlla il numero di rullini e i tempi dei passaggi.
-191|Suoni per agitazione e svuotamento
-192|Gli avvisi vocali usano le voci installate su questo dispositivo. Una lingua senza voce installata resta muta.
-193|Stabilizzatore
-194|Avvia
-195|Inizia a svuotare
-196|Inizia a svuotare. Mancano {{n}} s.
-197|Avvia {{step}}
-198|Bagno di arresto
-199|Unità di temperatura
-200|Istruzioni del kit Tetenal Colortec C-41 (tabella a {38C}).
-201|Tabella Tetenal: 1–4, 5–8, 9–12 e 13–16 rullini per litro.
-202|Tetenal: aggiungi 30 s di sviluppo per ogni stop di tiraggio, a {38C}.
-203|Tutta la bottiglia, non solo quanto entra nella tank.
-204|Questi sono i tempi base del kit con bagni nuovi. Tocca un tempo per cambiarlo, o togli la spunta per saltare un passaggio. Le modifiche vengono salvate per ogni kit. I tempi che cambiano con riuso o tiraggio sono calcolati dalle impostazioni qui sopra.
-205|Questo dispositivo non ha una voce per questa lingua, quindi gli avvisi vocali sono disattivati. I suoni funzionano comunque.
-206|Questo giro supera la capacità del kit di {{cap}} rullini per {{vol}} ml. I risultati possono variare; usa bagni nuovi per la pellicola importante.
-207|Il tempo aumenta con il riuso.
-208|Il tempo non cambia con il riuso.
-209|Volume totale del bagno (ml)
-210|Tiepida
-211|Preriscaldare la tank alla temperatura di processo.
-212|Preriscaldare la tank.
-213|Acqua tiepida
-214|Acqua tiepida alla temperatura di processo.
-215|Lavaggio
-216|Hai superato l'ultima riga della tabella di riuso, quindi il tempo resta quello dell'ultima riga.
-217|Valore personale. Cambia il volume per azzerarlo.
-218|riempimenti
-219|Acqua a {106F}
-220|{{after}} Poi premi Avvia {{step}}.
-221|{{kit}} · sviluppo a {{temp}}
-222|{{n}} / {{cap}} rullini
-223|{{n}} minuto
-224|{{n}} minuti
-225|{{n}} rullino
-226|{{n}} rullino × {{pct}}% = +{{add}}% → {{time}} × {{f}} = {{result}}
-227|{{n}} rullini
-228|{{n}} rullini × {{pct}}% = +{{add}}% → {{time}} × {{f}} = {{result}}
-229|{{n}} secondo
-230|{{n}} secondi
-231|{{step}} fatto
-232|{{step}} fatto. {{after}}
-233|{{step}} per questo giro: {{time}} (base {{base}}, più lungo per il riuso).
-234|{{step}} per questo giro: {{time}}.
-235|{{step}} minuti
-236|{{step}} numero di riempimenti
-237|{{step}} secondi
-238|{{step}}. Primo riempimento, lasciare riposare {{time}}.
-239|{{step}}. {{n}} riempimenti.
-240|Acqua a ~{106F}
+101|Tieni il timer sullo schermo durante il giro. I telefoni possono sospenderne i suoni in background o a schermo bloccato.
+102|Mantenere a {106F}, entro circa {d1F}.
+103|Foglio istruzioni del Kodak C-41 Film Processing Kit (tabella per tank piccola).
+104|Kodak non dà una regola per il riuso e indica che lo sviluppo preparato dura circa 1 settimana. Si usa la regola comune: 2% per rullino per litro.
+105|Kodak: aggiungi 30 s di sviluppo per tirare di 1 stop. Nessun tempo pubblicato per +2.
+106|Lingua
+107|Lasciare riposare.
+108|Lasciare in bagno.
+109|Registra {{n}} rullino e ricomincia
+110|Registra {{n}} rullini e ricomincia
+111|Passa al passaggio successivo.
+112|Passa allo stabilizzatore, oppure appendi ad asciugare.
+113|Passa a: {{step}}.
+114|Nuovo bagno
+115|Nessun tempo di tiraggio nella scheda del kit. Modifica qui sotto il tempo di sviluppo se devi tirare.
+116|Nessun passaggio
+117|Senza tiraggio
+118|Facoltativo con le pellicole moderne.
+119|Facoltativo.
+120|Facoltativo. Kodak consiglia 3–5 min se i negativi risultano poco densi.
+121|Pausa
+122|In pausa.
+123|Ascolta: tic di avviso, segnale di capovolgimento, colpi
+124|Versa la sbianca.
+125|Versa lo sviluppo.
+126|Versa il risciacquo finale.
+127|Versa il fissaggio.
+128|Versa lo stabilizzatore.
+129|Svuota la sbianca. Inizia il primo lavaggio.
+130|Svuota il fissaggio. Inizia il secondo lavaggio.
+131|Rimetti la sbianca nella sua bottiglia.
+132|Rimetti la sbianca nella bottiglia.
+133|Rimetti la sbianca nella bottiglia. Versa il fissaggio.
+134|Rimetti lo sbianca-fissaggio nella sua bottiglia.
+135|Rimetti lo sbianca-fissaggio nella bottiglia. Inizia il risciacquo.
+136|Rimetti lo sbianca-fissaggio nella bottiglia. Inizia il lavaggio.
+137|Rimetti lo sviluppo nella sua bottiglia.
+138|Rimetti lo sviluppo nella sua bottiglia. Versa lo sbianca-fissaggio.
+139|Rimetti lo sviluppo nella bottiglia. Versa la sbianca.
+140|Rimetti lo sviluppo nella bottiglia. Versa lo sbianca-fissaggio.
+141|Rimetti lo sviluppo nella bottiglia. Versa il bagno di arresto.
+142|Svuota lo sviluppo. Versa la sbianca.
+143|Rimetti il fissaggio nella sua bottiglia.
+144|Rimetti il fissaggio nella bottiglia. Passa subito allo stabilizzatore. Non risciacquare in acqua.
+145|Rimetti il fissaggio nella bottiglia. Inizia il lavaggio.
+146|Rimetti il bagno di arresto nella bottiglia.
+147|Prelavaggio
+148|Preriscaldamento
+149|Preriscaldare la tank con acqua a {38C}.
+150|Prebagno
+151|Preriscaldamento
+152|Preriscaldare la tank caricata a {38C}.
+153|Preriscaldare con acqua a {38C}.
+154|Prelavaggio
+155|Procedimento
+156|Tiraggio
+157|Tiraggio +{{stops}}: +{{extra}} = {{time}}
+158|Tiraggio +{{stops}}: × {{ratio}} ({{from}} → {{to}} nella tabella del kit) = {{time}}
+159|Rimozione del remjet
+160|Azzera
+161|Riposo. Prossima agitazione tra {{n}} s.
+162|Riposo. Nessuna altra agitazione in questo passaggio.
+163|Ripristina i tempi base di questo kit
+164|Riprendi
+165|Risciacquo
+166|Manuale del Rollei Colorchem C-41 (RC11K).
+167|Rollei non pubblica tempi di tiraggio. Modifica qui sotto il tempo di sviluppo se devi tirare.
+168|Tabella Rollei: 1–4, 5–8, 9–12 e 13–16 rullini per litro.
+169|Rullini già passati in questo bagno
+170|Rullini nella tank questa volta
+171|Rullini {{lo}}–{{hi}} del bagno: +{{extra}} → {{time}}
+172|Rullini {{lo}}–{{hi}} del bagno: nessun tempo in più
+173|Temp. ambiente
+174|Acqua corrente o cambiare ogni 30 s.
+175|Acqua corrente o cambiare l'acqua ogni 30 s.
+176|Acqua corrente o riempire e svuotare 7 volte.
+177|Acqua corrente o riempire e svuotare la tank 7 volte.
+178|Con le tue impostazioni: {{time}}.
+179|Stessa agitazione dello sviluppo.
+180|Come il primo lavaggio.
+181|Leggi ad alta voce i passaggi
+182|Sbianca e fissaggio separati, risciacquo finale. Agitazione Kodak per tank piccola: 30 s all'inizio, poi 2 s ogni 15 s nello sviluppo.
+183|Sbianca e fissaggio separati. Sbianca molto breve. Niente lavaggio dopo il fissaggio: lo stabilizzatore deve essere l'ultima cosa sulla pellicola.
+184|Dal volume: {{pct}}% per rullino per litro.
+185|Impostazioni
+186|Passaggio breve.
+187|Salta passaggio
+188|Passaggio saltato. Premi Avvia {{step}} quando sei pronto.
+189|Bagno da 10 a 30 secondi.
+190|Bagno a temperatura ambiente.
+191|Alcune impostazioni salvate erano danneggiate o inattese e sono state riportate ai valori predefiniti. Controlla il numero di rullini e i tempi dei passaggi.
+192|Suoni per agitazione e svuotamento
+193|Gli avvisi vocali usano le voci installate su questo dispositivo. Una lingua senza voce installata resta muta.
+194|Stabilizzatore
+195|Avvia
+196|Inizia a svuotare
+197|Inizia a svuotare. Mancano {{n}} s.
+198|Avvia {{step}}
+199|Bagno di arresto
+200|Unità di temperatura
+201|Istruzioni del kit Tetenal Colortec C-41 (tabella a {38C}).
+202|Tabella Tetenal: 1–4, 5–8, 9–12 e 13–16 rullini per litro.
+203|Tetenal: aggiungi 30 s di sviluppo per ogni stop di tiraggio, a {38C}.
+204|Tutta la bottiglia, non solo quanto entra nella tank.
+205|Questi sono i tempi base del kit con bagni nuovi. Tocca un tempo per cambiarlo, o togli la spunta per saltare un passaggio. Le modifiche vengono salvate per ogni kit. I tempi che cambiano con riuso o tiraggio sono calcolati dalle impostazioni qui sopra.
+206|Questo dispositivo non ha una voce per questa lingua, quindi gli avvisi vocali sono disattivati. I suoni funzionano comunque.
+207|Questo giro supera la capacità del kit di {{cap}} rullini per {{vol}} ml. I risultati possono variare; usa bagni nuovi per la pellicola importante.
+208|Il tempo aumenta con il riuso.
+209|Il tempo non cambia con il riuso.
+210|Volume totale del bagno (ml)
+211|Tiepida
+212|Preriscaldare la tank alla temperatura di processo.
+213|Preriscaldare la tank.
+214|Acqua tiepida
+215|Acqua tiepida alla temperatura di processo.
+216|Lavaggio
+217|Hai superato l'ultima riga della tabella di riuso, quindi il tempo resta quello dell'ultima riga.
+218|Valore personale. Cambia il volume per azzerarlo.
+219|riempimenti
+220|Acqua a {106F}
+221|{{after}} Poi premi Avvia {{step}}.
+222|{{kit}} · sviluppo a {{temp}}
+223|{{n}} / {{cap}} rullini
+224|{{n}} minuto
+225|{{n}} minuti
+226|{{n}} rullino
+227|{{n}} rullino × {{pct}}% = +{{add}}% → {{time}} × {{f}} = {{result}}
+228|{{n}} rullini
+229|{{n}} rullini × {{pct}}% = +{{add}}% → {{time}} × {{f}} = {{result}}
+230|{{n}} secondo
+231|{{n}} secondi
+232|{{step}} fatto
+233|{{step}} fatto. {{after}}
+234|{{step}} per questo giro: {{time}} (base {{base}}, più lungo per il riuso).
+235|{{step}} per questo giro: {{time}}.
+236|{{step}} minuti
+237|{{step}} numero di riempimenti
+238|{{step}} secondi
+239|{{step}}. Primo riempimento, lasciare riposare {{time}}.
+240|{{step}}. {{n}} riempimenti.
+241|Acqua a ~{106F}

@@ -99,143 +99,144 @@
 98|Manter entre {99-102F}.
 99|Continuar trocando a água.
 100|Mantenha longe do frasco de revelador.
-101|Manter a {106F}, com margem de cerca de {d1F}.
-102|Ficha de instruções do Kodak C-41 Film Processing Kit (tabela para tanque pequeno).
-103|A Kodak não dá regra de reuso e diz que o revelador preparado dura cerca de 1 semana. Usada a regra comum: 2% por filme por litro.
-104|Kodak: some 30 s de revelador para puxar 1 ponto. Sem tempo publicado para +2.
-105|Idioma
-106|Deixar descansar.
-107|Deixar de molho.
-108|Registrar {{n}} filme e recomeçar
-109|Registrar {{n}} filmes e recomeçar
-110|Siga para a próxima etapa.
-111|Siga para o estabilizador ou pendure para secar.
-112|Siga para: {{step}}.
-113|Novo banho
-114|A ficha do kit não traz tempos de puxada. Ajuste o tempo de revelador abaixo se precisar puxar.
-115|Nenhuma etapa
-116|Sem puxada
-117|Opcional para filmes modernos.
-118|Opcional.
-119|Opcional. A Kodak sugere 3 a 5 min se os negativos saírem pouco densos.
-120|Pausar
-121|Pausado.
-122|Ouvir: tiques de aviso, tom de inversão, batidas
-123|Coloque o branqueador.
-124|Coloque o revelador.
-125|Coloque o enxágue final.
-126|Coloque o fixador.
-127|Coloque o estabilizador.
-128|Descarte o branqueador. Comece a primeira lavagem.
-129|Descarte o fixador. Comece a segunda lavagem.
-130|Devolva o branqueador ao frasco.
-131|Devolva o branqueador.
-132|Devolva o branqueador. Coloque o fixador.
-133|Devolva o blix ao frasco.
-134|Devolva o blix. Comece o enxágue.
-135|Devolva o blix. Comece a lavagem.
-136|Devolva o revelador ao frasco.
-137|Devolva o revelador ao frasco. Coloque o blix.
-138|Devolva o revelador. Coloque o branqueador.
-139|Devolva o revelador. Coloque o blix.
-140|Devolva o revelador. Coloque o banho de parada.
-141|Descarte o revelador. Coloque o branqueador.
-142|Devolva o fixador ao frasco.
-143|Devolva o fixador. Vá direto para o estabilizador. Não enxágue com água.
-144|Devolva o fixador. Comece a lavagem.
-145|Devolva o banho de parada.
-146|Pré-lavagem
-147|Pré-aquecer
-148|Pré-aquecer o tanque com água a {38C}.
-149|Pré-molho
-150|Pré-aquecer
-151|Pré-aquecer o tanque carregado a {38C}.
-152|Pré-aquecer com água a {38C}.
-153|Pré-lavagem
-154|Processo
-155|Puxada
-156|Puxada +{{stops}}: +{{extra}} = {{time}}
-157|Puxada +{{stops}}: × {{ratio}} ({{from}} → {{to}} na tabela do kit) = {{time}}
-158|Remoção do remjet
-159|Reiniciar
-160|Descanso. Próxima agitação em {{n}} s.
-161|Descanso. Sem mais agitação nesta etapa.
-162|Restaurar os tempos base deste kit
-163|Continuar
-164|Enxágue
-165|Manual do Rollei Colorchem C-41 (RC11K).
-166|A Rollei não publica tempos de puxada. Ajuste o tempo de revelador abaixo se precisar puxar.
-167|Tabela da Rollei: 1–4, 5–8, 9–12 e 13–16 filmes por litro.
-168|Filmes já revelados neste banho
-169|Filmes no tanque desta vez
-170|Filmes {{lo}}–{{hi}} do banho: +{{extra}} → {{time}}
-171|Filmes {{lo}}–{{hi}} do banho: sem tempo extra
-172|Temp. ambiente
-173|Água corrente ou trocar a cada 30 s.
-174|Água corrente ou trocar a água a cada 30 s.
-175|Água corrente ou encher e esvaziar 7 vezes.
-176|Água corrente ou encher e esvaziar o tanque 7 vezes.
-177|Com suas configurações: {{time}}.
-178|Mesma agitação do revelador.
-179|Igual à primeira lavagem.
-180|Falar o nome das etapas
-181|Branqueador e fixador separados, enxágue final. Agitação Kodak para tanque pequeno: 30 s no início, depois 2 s a cada 15 s no revelador.
-182|Branqueador e fixador separados. Branqueamento muito curto. Sem lavagem após o fixador: o estabilizador deve ser a última coisa no filme.
-183|Pelo volume: {{pct}}% por filme por litro.
-184|Configurações
-185|Etapa curta.
-186|Pular etapa
-187|Etapa pulada. Toque em Iniciar {{step}} quando estiver pronto.
-188|Molho de 10 a 30 segundos.
-189|Molho em temperatura ambiente.
-190|Algumas configurações salvas estavam danificadas ou inesperadas e voltaram ao padrão. Confira o número de filmes e os tempos das etapas.
-191|Sons de agitação e descarte
-192|Os avisos falados usam as vozes instaladas neste aparelho. Um idioma sem voz instalada fica em silêncio.
-193|Estabilizador
-194|Iniciar
-195|Comece a descartar
-196|Comece a descartar. Faltam {{n}} s.
-197|Iniciar {{step}}
-198|Banho de parada
-199|Unidade de temperatura
-200|Instruções do kit Tetenal Colortec C-41 (tabela a {38C}).
-201|Tabela da Tetenal: 1–4, 5–8, 9–12 e 13–16 filmes por litro.
-202|Tetenal: some 30 s de revelador por ponto de puxada, a {38C}.
-203|O frasco todo, não só o que cabe no tanque.
-204|Estes são os tempos base do kit com químico novo. Toque em um para mudar, ou desmarque uma etapa para pulá-la. As mudanças ficam salvas por kit. Os tempos que mudam com reuso ou puxada são calculados pelas configurações acima.
-205|Este aparelho não tem voz para este idioma, então os avisos falados estão desligados. Os sons continuam funcionando.
-206|Esta rodada passa da capacidade do kit de {{cap}} filmes para {{vol}} ml. Os resultados podem variar; use químico novo em filmes importantes.
-207|O tempo aumenta com o reuso.
-208|O tempo não muda com o reuso.
-209|Volume total do banho (ml)
-210|Morna
-211|Pré-aquecer o tanque na temperatura do processo.
-212|Pré-aquecer o tanque.
-213|Água morna
-214|Água morna na temperatura do processo.
-215|Lavagem
-216|Você passou da última linha da tabela de reuso, então o tempo fica na última linha.
-217|Valor próprio. Mude o volume para redefinir.
-218|enchimentos
-219|Água a {106F}
-220|{{after}} Depois toque em Iniciar {{step}}.
-221|{{kit}} · revelador a {{temp}}
-222|{{n}} / {{cap}} filmes
-223|{{n}} minuto
-224|{{n}} minutos
-225|{{n}} filme
-226|{{n}} filme × {{pct}}% = +{{add}}% → {{time}} × {{f}} = {{result}}
-227|{{n}} filmes
-228|{{n}} filmes × {{pct}}% = +{{add}}% → {{time}} × {{f}} = {{result}}
-229|{{n}} segundo
-230|{{n}} segundos
-231|{{step}} concluído
-232|{{step}} concluído. {{after}}
-233|{{step}} nesta rodada: {{time}} (base {{base}}, mais longo por causa do reuso).
-234|{{step}} nesta rodada: {{time}}.
-235|{{step}} minutos
-236|{{step}} número de enchimentos
-237|{{step}} segundos
-238|{{step}}. Primeiro enchimento, deixar descansar {{time}}.
-239|{{step}}. {{n}} enchimentos.
-240|Água a ~{106F}
+101|Mantenha o timer na tela durante a rodada. Os celulares podem pausar os sons em segundo plano ou com a tela bloqueada.
+102|Manter a {106F}, com margem de cerca de {d1F}.
+103|Ficha de instruções do Kodak C-41 Film Processing Kit (tabela para tanque pequeno).
+104|A Kodak não dá regra de reuso e diz que o revelador preparado dura cerca de 1 semana. Usada a regra comum: 2% por filme por litro.
+105|Kodak: some 30 s de revelador para puxar 1 ponto. Sem tempo publicado para +2.
+106|Idioma
+107|Deixar descansar.
+108|Deixar de molho.
+109|Registrar {{n}} filme e recomeçar
+110|Registrar {{n}} filmes e recomeçar
+111|Siga para a próxima etapa.
+112|Siga para o estabilizador ou pendure para secar.
+113|Siga para: {{step}}.
+114|Novo banho
+115|A ficha do kit não traz tempos de puxada. Ajuste o tempo de revelador abaixo se precisar puxar.
+116|Nenhuma etapa
+117|Sem puxada
+118|Opcional para filmes modernos.
+119|Opcional.
+120|Opcional. A Kodak sugere 3 a 5 min se os negativos saírem pouco densos.
+121|Pausar
+122|Pausado.
+123|Ouvir: tiques de aviso, tom de inversão, batidas
+124|Coloque o branqueador.
+125|Coloque o revelador.
+126|Coloque o enxágue final.
+127|Coloque o fixador.
+128|Coloque o estabilizador.
+129|Descarte o branqueador. Comece a primeira lavagem.
+130|Descarte o fixador. Comece a segunda lavagem.
+131|Devolva o branqueador ao frasco.
+132|Devolva o branqueador.
+133|Devolva o branqueador. Coloque o fixador.
+134|Devolva o blix ao frasco.
+135|Devolva o blix. Comece o enxágue.
+136|Devolva o blix. Comece a lavagem.
+137|Devolva o revelador ao frasco.
+138|Devolva o revelador ao frasco. Coloque o blix.
+139|Devolva o revelador. Coloque o branqueador.
+140|Devolva o revelador. Coloque o blix.
+141|Devolva o revelador. Coloque o banho de parada.
+142|Descarte o revelador. Coloque o branqueador.
+143|Devolva o fixador ao frasco.
+144|Devolva o fixador. Vá direto para o estabilizador. Não enxágue com água.
+145|Devolva o fixador. Comece a lavagem.
+146|Devolva o banho de parada.
+147|Pré-lavagem
+148|Pré-aquecer
+149|Pré-aquecer o tanque com água a {38C}.
+150|Pré-molho
+151|Pré-aquecer
+152|Pré-aquecer o tanque carregado a {38C}.
+153|Pré-aquecer com água a {38C}.
+154|Pré-lavagem
+155|Processo
+156|Puxada
+157|Puxada +{{stops}}: +{{extra}} = {{time}}
+158|Puxada +{{stops}}: × {{ratio}} ({{from}} → {{to}} na tabela do kit) = {{time}}
+159|Remoção do remjet
+160|Reiniciar
+161|Descanso. Próxima agitação em {{n}} s.
+162|Descanso. Sem mais agitação nesta etapa.
+163|Restaurar os tempos base deste kit
+164|Continuar
+165|Enxágue
+166|Manual do Rollei Colorchem C-41 (RC11K).
+167|A Rollei não publica tempos de puxada. Ajuste o tempo de revelador abaixo se precisar puxar.
+168|Tabela da Rollei: 1–4, 5–8, 9–12 e 13–16 filmes por litro.
+169|Filmes já revelados neste banho
+170|Filmes no tanque desta vez
+171|Filmes {{lo}}–{{hi}} do banho: +{{extra}} → {{time}}
+172|Filmes {{lo}}–{{hi}} do banho: sem tempo extra
+173|Temp. ambiente
+174|Água corrente ou trocar a cada 30 s.
+175|Água corrente ou trocar a água a cada 30 s.
+176|Água corrente ou encher e esvaziar 7 vezes.
+177|Água corrente ou encher e esvaziar o tanque 7 vezes.
+178|Com suas configurações: {{time}}.
+179|Mesma agitação do revelador.
+180|Igual à primeira lavagem.
+181|Falar o nome das etapas
+182|Branqueador e fixador separados, enxágue final. Agitação Kodak para tanque pequeno: 30 s no início, depois 2 s a cada 15 s no revelador.
+183|Branqueador e fixador separados. Branqueamento muito curto. Sem lavagem após o fixador: o estabilizador deve ser a última coisa no filme.
+184|Pelo volume: {{pct}}% por filme por litro.
+185|Configurações
+186|Etapa curta.
+187|Pular etapa
+188|Etapa pulada. Toque em Iniciar {{step}} quando estiver pronto.
+189|Molho de 10 a 30 segundos.
+190|Molho em temperatura ambiente.
+191|Algumas configurações salvas estavam danificadas ou inesperadas e voltaram ao padrão. Confira o número de filmes e os tempos das etapas.
+192|Sons de agitação e descarte
+193|Os avisos falados usam as vozes instaladas neste aparelho. Um idioma sem voz instalada fica em silêncio.
+194|Estabilizador
+195|Iniciar
+196|Comece a descartar
+197|Comece a descartar. Faltam {{n}} s.
+198|Iniciar {{step}}
+199|Banho de parada
+200|Unidade de temperatura
+201|Instruções do kit Tetenal Colortec C-41 (tabela a {38C}).
+202|Tabela da Tetenal: 1–4, 5–8, 9–12 e 13–16 filmes por litro.
+203|Tetenal: some 30 s de revelador por ponto de puxada, a {38C}.
+204|O frasco todo, não só o que cabe no tanque.
+205|Estes são os tempos base do kit com químico novo. Toque em um para mudar, ou desmarque uma etapa para pulá-la. As mudanças ficam salvas por kit. Os tempos que mudam com reuso ou puxada são calculados pelas configurações acima.
+206|Este aparelho não tem voz para este idioma, então os avisos falados estão desligados. Os sons continuam funcionando.
+207|Esta rodada passa da capacidade do kit de {{cap}} filmes para {{vol}} ml. Os resultados podem variar; use químico novo em filmes importantes.
+208|O tempo aumenta com o reuso.
+209|O tempo não muda com o reuso.
+210|Volume total do banho (ml)
+211|Morna
+212|Pré-aquecer o tanque na temperatura do processo.
+213|Pré-aquecer o tanque.
+214|Água morna
+215|Água morna na temperatura do processo.
+216|Lavagem
+217|Você passou da última linha da tabela de reuso, então o tempo fica na última linha.
+218|Valor próprio. Mude o volume para redefinir.
+219|enchimentos
+220|Água a {106F}
+221|{{after}} Depois toque em Iniciar {{step}}.
+222|{{kit}} · revelador a {{temp}}
+223|{{n}} / {{cap}} filmes
+224|{{n}} minuto
+225|{{n}} minutos
+226|{{n}} filme
+227|{{n}} filme × {{pct}}% = +{{add}}% → {{time}} × {{f}} = {{result}}
+228|{{n}} filmes
+229|{{n}} filmes × {{pct}}% = +{{add}}% → {{time}} × {{f}} = {{result}}
+230|{{n}} segundo
+231|{{n}} segundos
+232|{{step}} concluído
+233|{{step}} concluído. {{after}}
+234|{{step}} nesta rodada: {{time}} (base {{base}}, mais longo por causa do reuso).
+235|{{step}} nesta rodada: {{time}}.
+236|{{step}} minutos
+237|{{step}} número de enchimentos
+238|{{step}} segundos
+239|{{step}}. Primeiro enchimento, deixar descansar {{time}}.
+240|{{step}}. {{n}} enchimentos.
+241|Água a ~{106F}

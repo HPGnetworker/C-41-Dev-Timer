@@ -26,7 +26,11 @@ import re
 
 # Paths are relative to the repo root, so the script runs on any computer.
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SRC = (ROOT / 'src' / 'timer.src.html').read_text()
+# Every text file is read and written as UTF-8 with Unix line endings. Without
+# this, Python on Windows uses the system's local encoding and fails on the °, ×
+# and Japanese/Korean/Chinese text (UnicodeDecodeError), and would write Windows
+# line endings, so builds would differ between computers.
+SRC = (ROOT / 'src' / 'timer.src.html').read_text(encoding='utf-8')
 
 # ---------------------------------------------------------------------------
 # Fonts
@@ -69,7 +73,7 @@ def sha(text):
 import json
 I18N = {}
 for f in sorted(pathlib.Path(ROOT / 'src' / 'i18n').glob('*.json')):
-    I18N[f.stem] = json.loads(f.read_text())
+    I18N[f.stem] = json.loads(f.read_text(encoding='utf-8'))
 # ensure_ascii=False keeps Japanese, Korean and Chinese readable in the file.
 # "</" is escaped so no translation could ever close the script tag early.
 I18N_JS = json.dumps(I18N, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
@@ -104,8 +108,8 @@ def build(fonts=True, csp=True):
 
 out = ROOT / 'dist'
 out.mkdir(exist_ok=True)
-(out / 'index.html').write_text(build(fonts=True, csp=True))
-(out / 'artifact.html').write_text(build(fonts=True, csp=False))
+(out / 'index.html').write_text(build(fonts=True, csp=True), encoding='utf-8', newline='\n')
+(out / 'artifact.html').write_text(build(fonts=True, csp=False), encoding='utf-8', newline='\n')
 
 # Paste-in version: keep only the timer's own style block, its box of content and its
 # script. The page-level styles (marked data-standalone) and the <head> are left out
@@ -116,7 +120,7 @@ body = full[full.index('<div class="c41t">'):full.index('</body>')].rstrip()
 snippet = ('<!-- C-41 Dev Timer: paste-in version for a Squarespace Code Block (Core plan or higher).\n'
            '     Everything is scoped to the timer: styles only apply inside .c41t, element names start with c41t-,\n'
            '     and the script keeps its names private. Uses the device fonts. -->\n' + style + '\n' + body + '\n')
-(out / 'squarespace-code-block.html').write_text(snippet)
+(out / 'squarespace-code-block.html').write_text(snippet, encoding='utf-8', newline='\n')
 
 for f in sorted(out.iterdir()):
     print(f.name, f.stat().st_size)

@@ -15,3 +15,11 @@ for (const k of ["fpp", "cinestill", "kodak", "rollei", "tetenal", "bellini", "f
 }
 const leftover = d.querySelector(".c41t main").textContent.match(/\{d?[\d.\-]+[FC]\}/g);
 console.log("untranslated tags left on page:", leftover || "none", "| errors:", errs.length ? errs : "none");
+const failures = [];
+if (leftover) failures.push("temperature tags left on page");
+if (errs.length) failures.push("script errors");
+function finish(failures) {
+  if (failures.length) { console.log("FAILED:", failures.join("; ")); process.exitCode = 1; }
+  else console.log("PASS");
+}
+finish(failures);
