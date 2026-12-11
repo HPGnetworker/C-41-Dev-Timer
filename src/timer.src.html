@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<!--
+  C-41 Dev Timer
+  A step-by-step timer for developing color negative film at home, with presets for
+  FPP, CineStill, Kodak, Rollei, Tetenal, Bellini and Flic Film kits.
+
+  How this file is organized:
+    1. Head section    page settings, the security policy, and all styles
+    2. Body section    the page layout: Settings panel, the running clock, the step list
+    3. Script section  kit data, saved settings, the time math, drawing the page,
+                       sounds, the timer loop, and the buttons
+
+  This is the SOURCE file. A small build script (build.py) turns it into the files
+  that get published, filling in two placeholders:
+    the CSP placeholder in <head>  -> the security policy (Netlify version only)
+    the FONTS placeholder in CSS   -> the Barlow fonts, embedded as data
+  Edit this file, then run build.py. Don't edit the built files by hand: the security
+  policy contains a fingerprint of the exact script, so a hand edit stops it running.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C-41 Dev Timer</title>
+<!-- Security policy goes here at build time. It allows only this page's own script
+     and styles, fonts stored inside the file, and nothing from any other site. -->
+<!--CSP-->
+<!-- Don't tell other sites which page a visitor came from when they follow a link. -->
+<meta name="referrer" content="no-referrer">
+<!-- Page-level styles, used only when the timer is its own page. The Squarespace
+     paste-in version leaves this block out so it can't recolor the host page. -->
+<style data-standalone>
+html, body { margin: 0; background: #15181c; }
+</style>
+<style>
+/*FONTS*/
+/* ======================================================================
+   STYLES
+   Layout: one column. Settings and the computed times first, then the
+   running clock, then the step list.
+
+   Every rule starts with ".c41t" so it only affects things inside the
+   timer's own box. That keeps the timer from restyling a website it is
+   pasted into (security finding #2).
+
+   One dark theme on purpose: it is easy on the eyes in a dim bathroom or
+   darkroom, and bright text on dark reads well from arm's length.
+   ====================================================================== */
+/* Color and font settings, defined once and reused everywhere below.
+   Fallback fonts are listed in case the embedded fonts are left out
+   (the Squarespace paste-in version). */
+.c41t {
+  --bg: #15181c;
+  --panel: #1e2228;
+  --field: #12151a;
+  --line: #2f353d;
+  --ink: #e9e6df;
+  --muted: #9aa0a8;
+  --accent: #f0a23b;
+  --accent-ink: #1a1206;
+  --good: #6cc59a;
+  --warn: #ef6b5b;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: "Barlow", "Helvetica Neue", Arial, sans-serif;
+  color-scheme: dark;
+  background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.45;
+  border-radius: 0;
+}
+/* Width and height include padding and borders, so boxes line up predictably. */
+.c41t, .c41t * { box-sizing: border-box; }
+.c41t .gap10 { gap: 10px; }
+.c41t .stack { display: grid; gap: 10px; }
+.c41t .notice { font-size: 14px; color: var(--ink); background: #3a2420; border: 1px solid var(--warn); border-radius: 10px; padding: 10px 12px; }
+/* Page frame: centered, comfortable reading width, with side padding on phones. */
+.c41t main { max-width: 780px; margin: 0 auto; padding: 20px 16px 48px; display: grid; gap: 18px; }
+.c41t header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.c41t h1 { font-family: var(--display); font-weight: 700; font-size: 28px; letter-spacing: .02em; margin: 0; text-wrap: balance; }
+.c41t h2 { font-family: var(--display); font-weight: 600; font-size: 19px; letter-spacing: .05em; text-transform: uppercase; margin: 0; color: var(--muted); }
+.c41t .sub { color: var(--muted); font-size: 14px; }
+.c41t .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: grid; gap: 14px; }
+
+/* ---- Settings panel ----
+   Fields sit in a grid that wraps to one column on a phone. */
+.c41t .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px 18px; }
+.c41t .field { display: grid; gap: 4px; font-size: 14px; color: var(--muted); align-content: start; }
+.c41t .field.wide { grid-column: 1 / -1; }
+.c41t .field .hint { font-size: 12px; }
+.c41t input, .c41t select { font: 500 16px var(--body); background: var(--field); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; width: 100%; }
+.c41t select#c41t-kit { font-size: 18px; font-weight: 600; }
+.c41t input[type="checkbox"] { width: 20px; height: 20px; padding: 0; accent-color: var(--accent); flex: none; }
+.c41t input:disabled, .c41t select:disabled { opacity: .5; }
+.c41t label.check { display: flex; gap: 10px; align-items: center; }
+/* The °F/°C switch: a pill-shaped track with a sliding knob. The active unit's
+   label is bright, the other dimmed, so the current choice reads at a glance. */
+.c41t .unitswitch { display: flex; align-items: center; gap: 12px; min-height: 42px; }
+.c41t .unitname { font-family: var(--display); font-size: 22px; font-weight: 600; color: var(--muted); cursor: pointer; user-select: none; }
+.c41t .unitname.on { color: var(--accent); }
+.c41t .switch { position: relative; width: 64px; height: 34px; padding: 0; border-radius: 17px; background: var(--field); border: 1px solid var(--line); flex: none; }
+.c41t .switch .knob { position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); transition: transform .15s ease; }
+.c41t .switch[aria-checked="true"] .knob { transform: translateX(30px); }
+.c41t .switch:hover { border-color: var(--muted); }
+/* Text for screen readers only: says the current unit without showing it twice. */
+.c41t .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.c41t .kitinfo { font-size: 14px; color: var(--muted); background: var(--field); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.c41t .kitinfo b { color: var(--ink); font-weight: 600; }
+
+/* The big developer-time box, with the math listed beside it. */
+.c41t .result { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; align-items: start; background: var(--field); border: 1px solid var(--line); border-left: 5px solid var(--accent); border-radius: 10px; padding: 12px 14px; }
+.c41t .result .big { font-family: var(--display); font-size: 50px; line-height: 1; font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; }
+.c41t .result .lbl { font-size: 14px; color: var(--muted); display: block; }
+.c41t .result ol { margin: 4px 0 0; padding-left: 18px; font-size: 14px; font-variant-numeric: tabular-nums; }
+.c41t .result .full { grid-column: 1 / -1; font-size: 14px; }
+.c41t .result .next { color: var(--muted); }
+.c41t .result .warn { color: var(--warn); }
+/* Roll counter and the bar showing how much of the kit's rated capacity is used. */
+.c41t .rolls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.c41t .rollcount { font-family: var(--display); font-size: 22px; font-variant-numeric: tabular-nums; }
+.c41t .meter { flex: 1 1 160px; height: 10px; background: var(--line); border-radius: 5px; overflow: hidden; }
+.c41t .meter > i { display: block; height: 100%; width: 0; background: var(--good); }
+.c41t .meter.high > i { background: var(--warn); }
+
+/* ---- Running clock ----
+   The clock's border glows orange while you should agitate and red when it's
+   time to pour out, so you can tell what to do from across the room. */
+.c41t .clock.agitate { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(240,162,59,.25); }
+.c41t .clock.drain { border-color: var(--warn); box-shadow: 0 0 0 3px rgba(239,107,91,.25); }
+.c41t .steprow { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.c41t .stepname { font-family: var(--display); font-weight: 700; font-size: 34px; line-height: 1.05; }
+.c41t .temp { font-family: var(--display); font-size: 22px; color: var(--accent); font-variant-numeric: tabular-nums; }
+/* The countdown digits scale with the screen width, so they stay huge on a phone. */
+.c41t .digits { font-family: var(--display); font-weight: 600; font-size: clamp(88px, 26vw, 168px); line-height: .9; font-variant-numeric: tabular-nums; }
+.c41t .bar { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+.c41t .bar > i { display: block; height: 100%; width: 0; background: var(--accent); }
+.c41t .status { font-size: 18px; font-weight: 600; min-height: 1.45em; }
+.c41t .status.agitate { color: var(--accent); }
+.c41t .status.drain { color: var(--warn); }
+.c41t .status.done { color: var(--good); }
+.c41t .note { color: var(--muted); font-size: 15px; }
+/* ---- Buttons ----
+   Large tap targets, because hands may be wet or gloved. */
+.c41t .controls { display: flex; gap: 10px; flex-wrap: wrap; }
+.c41t button { font: 600 17px var(--body); border-radius: 10px; border: 1px solid var(--line); background: #262b32; color: var(--ink); padding: 12px 18px; cursor: pointer; }
+.c41t button:hover { border-color: var(--muted); }
+.c41t button:focus-visible, .c41t input:focus-visible, .c41t select:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.c41t button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); flex: 1 1 200px; font-size: 20px; }
+.c41t button:disabled { opacity: .45; cursor: default; }
+.c41t button.small { font-size: 14px; padding: 8px 12px; }
+
+/* ---- Step list ----
+   The colored left edge shows each step's state: orange = now, green = done. */
+.c41t .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.c41t .steps li { display: grid; grid-template-columns: 24px 1fr auto; gap: 10px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-left: 5px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.c41t .steps li.current { border-left-color: var(--accent); }
+.c41t .steps li.finished { border-left-color: var(--good); opacity: .7; }
+.c41t .steps li.off { opacity: .45; }
+.c41t .steps .t { font-weight: 600; }
+.c41t .steps .t small { display: block; font-weight: 400; color: var(--muted); font-size: 13px; }
+.c41t .steps .t .adj { color: var(--accent); }
+.c41t .dur { display: flex; align-items: center; gap: 4px; font-variant-numeric: tabular-nums; }
+.c41t .dur input { width: 3.4em; text-align: center; padding: 6px 4px; }
+.c41t .fine { font-size: 13px; color: var(--muted); margin: 0; }
+.c41t .fine a { color: var(--muted); }
+/* Respect the device setting for people who are sensitive to motion. */
+@media (prefers-reduced-motion: reduce) { .c41t * { transition: none !important; } }
+</style>
+</head>
+<body>
+<!-- Everything lives inside this one box. Its class scopes the styles, and every
+     element name inside starts with "c41t-" so nothing collides with a host website. -->
+<div class="c41t">
+<main>
+  <header>
+    <h1 data-i18n>C-41 Dev Timer</h1>
+    <span class="sub" id="c41t-headSub"></span>
+  </header>
+
+  <!-- SETTINGS: chemistry, film, push, reuse inputs, and the computed developer time.
+       Settings come first because they decide every time shown further down. -->
+  <section class="panel" aria-labelledby="c41t-setH">
+    <h2 id="c41t-setH" data-i18n>Settings</h2>
+    <!-- Shown only if saved settings were damaged and had to be reset (finding #1). -->
+    <p class="notice" id="c41t-loadNotice" hidden></p>
+    <div class="grid">
+      <!-- Language comes first: it changes every word below it. The names are
+           written in their own language so people can find theirs. -->
+      <label class="field wide" for="c41t-lang"><span data-i18n>Language</span>
+        <select id="c41t-lang"></select>
+      </label>
+      <label class="field wide" for="c41t-kit"><span data-i18n>Chemistry</span>
+        <select id="c41t-kit"></select>
+      </label>
+    </div>
+    <div class="kitinfo" id="c41t-kitInfo"></div>
+    <div class="grid">
+      <!-- A real switch rather than a menu: two choices, one tap to flip.
+           It's a button with role="switch", so keyboards (Space/Enter) and screen
+           readers treat it as an on/off control. "On" means Celsius. -->
+      <div class="field">
+        <span id="c41t-unitLabel" data-i18n>Temperature units</span>
+        <div class="unitswitch">
+          <span class="unitname" id="c41t-unitF" aria-hidden="true">°F</span>
+          <button type="button" class="switch" id="c41t-unit" role="switch" aria-checked="false" aria-labelledby="c41t-unitLabel">
+            <span class="knob"></span>
+            <span class="sr" id="c41t-unitSr">Fahrenheit</span>
+          </button>
+          <span class="unitname" id="c41t-unitC" aria-hidden="true">°C</span>
+        </div>
+        <span class="hint" data-i18n>Changes every temperature on the page.</span>
+      </div>
+      <label class="field" for="c41t-filmType"><span data-i18n>Film type</span>
+        <select id="c41t-filmType">
+          <option value="c41" data-i18n>C-41 (Portra, Gold, Ektar…)</option>
+          <option value="ecn2" data-i18n>ECN-2 with remjet (Vision3)</option>
+        </select>
+        <span class="hint" data-i18n>ECN-2 adds a remjet removal step.</span>
+      </label>
+      <label class="field" for="c41t-push"><span data-i18n>Push</span>
+        <select id="c41t-push"></select>
+        <span class="hint" id="c41t-pushHint"></span>
+      </label>
+      <label class="field" for="c41t-prevRolls"><span data-i18n>Rolls already through this batch</span>
+        <input id="c41t-prevRolls" type="number" inputmode="numeric" min="0" max="99" value="0">
+        <span class="hint" data-i18n>Count each 35mm or 120 roll as one.</span>
+      </label>
+      <label class="field" for="c41t-tankRolls"><span data-i18n>Rolls in the tank this time</span>
+        <input id="c41t-tankRolls" type="number" inputmode="numeric" min="1" max="10" value="2">
+        <span class="hint" data-i18n>A Paterson 2-reel tank holds 2.</span>
+      </label>
+      <label class="field" for="c41t-vol"><span data-i18n>Total batch volume (ml)</span>
+        <input id="c41t-vol" type="number" inputmode="numeric" min="100" max="5000" step="50" value="1000">
+        <span class="hint" data-i18n>The whole bottle, not what fits in the tank.</span>
+      </label>
+      <label class="field" for="c41t-pct" id="c41t-pctWrap"><span data-i18n>Extra developer time per roll (%)</span>
+        <input id="c41t-pct" type="number" inputmode="decimal" min="0" max="20" step="0.1" value="2">
+        <span class="hint" id="c41t-pctHint"></span>
+      </label>
+      <div class="field gap10">
+        <label class="check" for="c41t-beepOn"><input type="checkbox" id="c41t-beepOn" checked> <span data-i18n>Sounds for agitation and pour-out</span></label>
+        <button class="small" id="c41t-testSound" type="button" data-i18n>Play sample: ready ticks, invert tone, knocks</button>
+        <label class="check" for="c41t-speakOn"><input type="checkbox" id="c41t-speakOn" checked> <span data-i18n>Say step names out loud</span></label>
+        <!-- Always shown, so nobody is surprised when a language stays silent. -->
+        <span class="hint" data-i18n>Spoken prompts use the voices installed on this device. Languages without one stay silent.</span>
+        <!-- Shown when the device has no voice for the chosen language. -->
+        <span class="hint" id="c41t-voiceHint" hidden></span>
+      </div>
+    </div>
+
+    <!-- The answer: developer time for this run, plus each step of the math, so the
+         number is never a mystery. aria-live lets screen readers announce changes. -->
+    <div class="result" aria-live="polite">
+      <span class="big" id="c41t-devBig">3:00</span>
+      <div>
+        <span class="lbl" data-i18n>Developer time for this run</span>
+        <ol id="c41t-devMath"></ol>
+      </div>
+      <span class="full" id="c41t-otherAdj" hidden></span>
+      <span class="full next" id="c41t-devNext"></span>
+      <span class="full warn" id="c41t-devWarn" hidden></span>
+    </div>
+
+    <div class="rolls">
+      <span class="rollcount" id="c41t-rollCount"></span>
+      <div class="meter" id="c41t-meter"><i id="c41t-meterFill"></i></div>
+      <button class="small" id="c41t-newBatch" type="button" data-i18n>New batch</button>
+    </div>
+  </section>
+
+  <!-- RUNNING CLOCK: current step, countdown or fill count, what to do now,
+       and one main button whose label always says what pressing it will do. -->
+  <section class="panel clock" id="c41t-clock" aria-live="polite">
+    <div class="steprow">
+      <div class="stepname" id="c41t-stepName"></div>
+      <div class="temp" id="c41t-stepTemp"></div>
+    </div>
+    <div class="digits" id="c41t-digits">0:00</div>
+    <div class="bar"><i id="c41t-bar"></i></div>
+    <div class="status" id="c41t-status"></div>
+    <div class="note" id="c41t-stepNote"></div>
+    <div class="controls">
+      <button class="primary" id="c41t-mainBtn" type="button">Start</button>
+      <button id="c41t-skipBtn" type="button" data-i18n>Skip step</button>
+      <button id="c41t-resetBtn" type="button" data-i18n>Reset</button>
+    </div>
+  </section>
+
+  <!-- STEP LIST: every step with its base time. Editable, and saved per kit. -->
+  <section class="stack">
+    <h2 data-i18n>Process</h2>
+    <p class="fine" data-i18n>These are the kit's base times for fresh chemistry. Tap one to change it, or untick a step to leave it out. Your changes are saved for each kit separately. Times that change with reuse or push are worked out from the settings above.</p>
+    <ol class="steps" id="c41t-steps"></ol>
+    <div class="controls"><button class="small" id="c41t-restoreBtn" type="button" data-i18n>Restore this kit's base times</button><button class="small" id="c41t-clearSaved" type="button" data-i18n>Clear all saved settings</button></div>
+    <p class="fine" id="c41t-sourceNote"></p>
+  </section>
+</main>
+</div>
+
+<script>
+/* ==========================================================================
+   SCRIPT
+   Everything is wrapped in (function () { ... })() so the timer's names
+   (state, steps, $ and so on) stay private. Without this, they would land
+   in the host page's shared space and could replace that page's own
+   tools, such as jQuery's "$" (security finding #2).
+   "use strict" makes the browser stop on common mistakes instead of
+   silently carrying on.
+   ========================================================================== */
+(function () {
+"use strict";
+/* ---------- kit data ----------
+   Each kit is described as plain data instead of code, so adding or
+   correcting a kit means editing numbers, not logic. All times are in
+   seconds. Values come from each kit's published instructions; where a kit
+   publishes nothing (for example FPP's reuse rule), the kit's "reuse.official"
+   flag is false and the page shows a warning saying a general rule is used.
+
+   Fields used below:
+     temp, capacity  developer temperature label; rated rolls per liter (null = not published)
+     reuse           how times grow as the chemistry is reused (see the two types below)
+     push            "abs": the kit's own push times, scaled from its base time
+                     "add": add a fixed number of seconds per stop
+                     null:  the kit publishes no push times, so the menu is turned off
+     steps[]         the process in order. Each step has:
+       dur           base time in seconds (fresh chemistry)
+       role          "dev" or "blix": steps whose time changes with reuse or push
+       agit          agitation pattern (below), or null for no agitation
+       type "count"  a rinse counted in fills instead of timed;
+                     "firstDur" makes the first fill a timed soak
+       final         the last rinse; remjet removal is placed before it
+       note, after   what to do during the step, and what to do right after it
+
+   Temperatures inside any text are written as tags so they can be shown in
+   either unit (see tempText below):
+     {106F}     a temperature: 106°F, shown as 41°C in Celsius
+     {37-39C}   a range: 37–39°C, shown as 99–102°F in Fahrenheit
+     {d0.3C}    a DIFFERENCE, as in "±0.3°C". Converted by scale only
+                (0.3°C of difference = about 0.5°F), never with the +32
+                offset, which would turn ±0.3°C into a nonsense ±33°F.
+   Each value is written in the unit the kit's own sheet uses where known,
+   so that unit always shows the exact published number.
+
+
+   agit: { init: seconds of continuous agitation at the start, every: seconds between agitations (0 = none after start) }
+   reuse.type "pct": developer time grows by pct% per roll previously processed in 1000 ml, scaled by volume.
+   reuse.type "table": times step up every `per` rolls in 1000 ml (scaled by volume); tiers give the time for each step. */
+// The most common pattern: 10 s of constant agitation, then an agitation every 30 s.
+const A30 = { init: 10, every: 30 };
+const KITS = {
+  // FPP: from FPP's posted kit instructions; push times from their ECN-2 kit sheet.
+  // Rinses are counted fills (fill, agitate, dump) rather than timed, matching FPP's
+  // "rinse 3x" wording; the final rinse is 6 fills and the pre-wash's first fill is a 1:00 soak.
+  // FPP gives no reuse rule, so the general 2%-per-roll rule is used and flagged as unofficial.
+  fpp: {
+    name: "Film Photography Project (FPP) Color Negative Kit",
+    short: "FPP", temp: "{106F}", capacity: 20,
+    info: "Formulated for ECN-2, works with C-41. Separate bleach and fixer, no stabilizer. Developer at {106F}, about ±{d1F}.",
+    reuse: { type: "pct", pct: 2, official: false, note: "FPP publishes no reuse adjustment. Using the common C-41 rule (CineStill's): 2% per roll per liter." },
+    push: { mode: "abs", base: 180, times: { 1: 280, 2: 325 }, note: "FPP times: 4:40 for +1, 5:25 for +2." },
+    source: { link: "FPP kit instructions", url: "https://filmphotographyproject.com/?p=25284", text: ". Push times from FPP's ECN-2 kit sheet." },
+    steps: [
+      { id: "prewash", type: "count", fills: 3, firstDur: 60, name: "Pre-wash", sub: "First fill soaks for 1:00, then 2 quick fills.", dur: 0, temp: "{106F} water", agit: null, on: true,
+        note: "Fill the tank with {106F} water. The first fill soaks for a minute; the rest are fill, agitate, dump.", after: "Pour in the developer." },
+      { id: "dev", role: "dev", name: "Developer", sub: "Keep within about {d1F} of {106F}.", dur: 180, temp: "{106F}", agit: A30, on: true,
+        note: "Agitate on each beep.", after: "Pour the developer back into its bottle." },
+      { id: "rinse1", type: "count", fills: 3, name: "Rinse", sub: "Fill, agitate, dump.", dur: 0, temp: "~{106F} water", agit: null, on: true,
+        note: "Fill the tank with warm water, agitate a few times, and dump.", after: "Pour in the bleach." },
+      { id: "bleach", name: "Bleach", sub: "Keep it away from the developer bottle.", dur: 180, temp: "~{103F}", agit: A30, on: true,
+        note: "Agitate on each beep.", after: "Pour the bleach back into its bottle." },
+      { id: "rinse2", type: "count", fills: 3, name: "Rinse", sub: "Fill, agitate, dump.", dur: 0, temp: "~{106F} water", agit: null, on: true,
+        note: "Fill the tank with warm water, agitate a few times, and dump.", after: "Pour in the fixer." },
+      { id: "fix", name: "Fixer", sub: "", dur: 300, temp: "~{103F}", agit: A30, on: true,
+        note: "Agitate on each beep.", after: "Pour the fixer back into its bottle." },
+      { id: "finalrinse", type: "count", fills: 6, final: true, name: "Final rinse", sub: "Distilled water for the last fill. Wetting agent optional.", dur: 0, temp: "~{106F} water", agit: null, on: true,
+        note: "Fill, agitate, dump. Use distilled water for the last fill; a wetting agent without stabilizer is fine.", after: "Hang the film to dry." }
+    ]
+  },
+  // CineStill Cs41: from CineStill's kit page and instructions. The 2% per roll rule is
+  // CineStill's own, and their blix time does not change with reuse. Push times are
+  // from their chart at 102°F.
+  cinestill: {
+    name: "CineStill Cs41 2-Bath Kit",
+    short: "CineStill Cs41", temp: "{102F}", capacity: 24,
+    info: "Developer and blix. Stabilizer is optional for modern films. Blix time does not change with reuse.",
+    reuse: { type: "pct", pct: 2, official: true, note: "CineStill's rule: +2% per roll previously processed in a quart (4% in a pint)." },
+    push: { mode: "abs", base: 210, times: { 1: 273, 2: 368 }, note: "CineStill times at {102F}: 4:33 for +1, 6:08 for +2." },
+    source: { link: "CineStill Cs41 kit page and instructions", url: "https://cinestillfilm.com/products/cs41-simplified-color-processing-at-home-quart-kit-c-41-chemistry", text: "." },
+    steps: [
+      { id: "presoak", name: "Presoak", sub: "Optional.", dur: 60, temp: "{102F}", agit: null, on: false,
+        note: "CineStill says a presoak slows the start of development by about 15 seconds.", after: "Dump the water. Pour in the developer quickly." },
+      { id: "dev", role: "dev", name: "Developer", sub: "4 inversions every 30 s.", dur: 210, temp: "{102F}", agit: A30, on: true,
+        note: "Continuous for the first 10 s, then 4 inversions every 30 s.", after: "Pour the developer back into its bottle. Pour in the blix." },
+      { id: "blix", name: "Blix", sub: "Time stays the same with reuse.", dur: 480, temp: "{75-105F}", agit: A30, on: true,
+        note: "Same agitation as the developer.", after: "Pour the blix back into its bottle." },
+      { id: "wash", name: "Wash", sub: "Running water, or fill and empty 7 times.", dur: 180, temp: "{75-105F}", agit: null, on: true,
+        note: "Running water, or fill and empty the tank 7 times.", after: "Move on to the stabilizer, or hang to dry." },
+      { id: "stab", name: "Stabilizer", sub: "Optional for modern films.", dur: 60, temp: "Room temp", agit: { init: 15, every: 0 }, on: true,
+        note: "Agitate for the first 15 seconds, then let it sit.", after: "Hang the film to dry." }
+    ]
+  },
+  // Kodak C-41 kit: small-tank table from Kodak's instruction sheet. Agitation is Kodak's:
+  // 30 s to start, then every 15 s in the developer. Kodak gives no reuse rule (only a
+  // one-week developer life) and only a +1 stop push (+30 s), so +2 is not offered.
+  kodak: {
+    name: "Kodak C-41 Film Processing Kit",
+    short: "Kodak", temp: "{37-39C}", capacity: null,
+    info: "Separate bleach and fixer, final rinse. Kodak's small-tank agitation: 30 s to start, then 2 s every 15 s in the developer.",
+    reuse: { type: "pct", pct: 2, official: false, note: "Kodak gives no reuse rule and says mixed developer keeps about 1 week. Using the common 2% per roll per liter rule." },
+    push: { mode: "add", per: 30, max: 1, note: "Kodak: add 30 s to the developer to push 1 stop. No +2 time published." },
+    source: { text: "Kodak C-41 Film Processing Kit instruction sheet (small tank table)." },
+    steps: [
+      { id: "presoak", name: "Prewash", sub: "Optional. Kodak suggests 3 to 5 min if negatives come out light.", dur: 180, temp: "{100F}", agit: null, on: false,
+        note: "Warm water at process temperature.", after: "Dump the water. Pour in the developer." },
+      { id: "dev", role: "dev", name: "Developer", sub: "Keep at {99-102F}.", dur: 195, temp: "{99-102F}", agit: { init: 30, every: 15 }, on: true,
+        note: "30 s of agitation to start, then 2 s every 15 s.", after: "Pour the developer out. Pour in the bleach." },
+      { id: "bleach", name: "Bleach", sub: "", dur: 390, temp: "{75-105F}", agit: { init: 30, every: 30 }, on: true,
+        note: "30 s to start, then 2 s every 30 s.", after: "Pour out the bleach. Start the first wash." },
+      { id: "wash1", name: "Wash", sub: "Fill, agitate 5 s, dump. Repeat.", dur: 90, temp: "{75-105F}", agit: null, on: true,
+        note: "Fill the tank, agitate 5 s, dump, and repeat for the whole time.", after: "Pour in the fixer." },
+      { id: "fix", name: "Fixer", sub: "", dur: 390, temp: "{75-105F}", agit: { init: 30, every: 30 }, on: true,
+        note: "30 s to start, then 5 s every 30 s.", after: "Pour out the fixer. Start the second wash." },
+      { id: "wash", name: "Wash", sub: "Same as the first wash.", dur: 195, temp: "{75-105F}", agit: null, on: true,
+        note: "Fill, agitate 5 s, dump, repeat.", after: "Pour in the final rinse." },
+      { id: "stab", name: "Final Rinse", sub: "", dur: 90, temp: "{75-105F}", agit: { init: 30, every: 0 }, on: true,
+        note: "Agitate for the first 30 s, then let it sit.", after: "Hang the film to dry." }
+    ]
+  },
+  // Rollei Colorchem: Rollei's manual gives a table by rolls processed (1-4, 5-8, 9-12,
+  // 13-16 per liter) for both developer and blix. No push times are published.
+  rollei: {
+    name: "Rollei Colorchem C-41 Kit",
+    short: "Rollei", temp: "{38C}", capacity: 16,
+    info: "Developer, blix, stabilizer. Developer at {38C} ±{d0.3C}. Developer and blix times step up every 4 rolls per liter. For films ISO 400 and up, Rollei says to stop after 3 steps (12 rolls).",
+    reuse: { type: "table", per: 4, tiers: { dev: [195, 210, 225, 240], blix: [360, 360, 600, 900] }, official: true, note: "Rollei's table: 1–4, 5–8, 9–12 and 13–16 rolls per liter." },
+    push: null, pushNote: "Rollei publishes no push times. Edit the developer time below if you need to push.",
+    source: { text: "Rollei Colorchem C-41 operating manual (RC11K)." },
+    steps: [
+      { id: "presoak", name: "Prewarm", sub: "Warm the tank at process temperature.", dur: 240, temp: "{100F}", agit: null, on: true,
+        note: "Prewarm with water at {38C}.", after: "Dump the water. Pour in the developer." },
+      { id: "dev", role: "dev", name: "Developer", sub: "Keep at {38C} ±{d0.3C}.", dur: 195, temp: "{100F}", agit: { init: 15, every: 30 }, on: true,
+        note: "Invert for the first 15 s, then once every 30 s.", after: "Pour the developer back. Pour in the blix." },
+      { id: "blix", role: "blix", name: "Blix", sub: "Time grows with reuse.", dur: 360, temp: "{100F} ±{d4F}", agit: { init: 15, every: 30 }, on: true,
+        note: "Invert for the first 15 s, then once every 30 s.", after: "Pour the blix back. Start the wash." },
+      { id: "wash", name: "Wash", sub: "Change the water at least 2 times.", dur: 195, temp: "{100F} ±{d4F}", agit: null, on: true,
+        note: "Change the water at least twice.", after: "Pour in the stabilizer." },
+      { id: "stab", name: "Stabilizer", sub: "", dur: 60, temp: "{68-77F}", agit: { init: 15, every: 0 }, on: true,
+        note: "Let it soak.", after: "Hang the film to dry." }
+    ]
+  },
+  // Tetenal Colortec: Tetenal's 38°C table, same 4-roll steps as Rollei but different
+  // blix times. Tetenal's push rule is +30 s per stop.
+  tetenal: {
+    name: "Tetenal Colortec C-41 Kit",
+    short: "Tetenal", temp: "{38C}", capacity: 16,
+    info: "Developer, blix, stabilizer. Developer at {38C} ±{d0.3C}. Developer and blix times step up every 4 rolls per liter (every 2 in 500 ml).",
+    reuse: { type: "table", per: 4, tiers: { dev: [195, 210, 225, 240], blix: [240, 360, 600, 900] }, official: true, note: "Tetenal's table: 1–4, 5–8, 9–12 and 13–16 rolls per liter." },
+    push: { mode: "add", per: 30, max: 2, note: "Tetenal: add 30 s to the developer per stop at {38C}." },
+    source: { text: "Tetenal Colortec C-41 kit instructions ({38C} table)." },
+    steps: [
+      { id: "presoak", name: "Preheat", sub: "Warm the tank.", dur: 300, temp: "{100F}", agit: null, on: true,
+        note: "Preheat the tank with water at {38C}.", after: "Dump the water. Pour in the developer." },
+      { id: "dev", role: "dev", name: "Developer", sub: "Keep at {38C} ±{d0.3C}.", dur: 195, temp: "{100F}", agit: { init: 15, every: 30 }, on: true,
+        note: "Agitate on each beep.", after: "Pour the developer back. Pour in the blix." },
+      { id: "blix", role: "blix", name: "Blix", sub: "Time grows with reuse.", dur: 240, temp: "{100F} ±{d2F}", agit: { init: 15, every: 30 }, on: true,
+        note: "Agitate on each beep.", after: "Pour the blix back. Start the rinse." },
+      { id: "wash", name: "Rinse", sub: "Running water or change every 30 s.", dur: 180, temp: "{86-104F}", agit: null, on: true,
+        note: "Running water, or change the water every 30 s.", after: "Pour in the stabilizer." },
+      { id: "stab", name: "Stabilizer", sub: "", dur: 60, temp: "{68-104F}", agit: { init: 15, every: 0 }, on: true,
+        note: "Let it soak.", after: "Hang the film to dry." }
+    ]
+  },
+  // Bellini: from Bellini's guide sheet. Only the developer steps up with reuse. Bleach is
+  // very short, and stabilizer must be the last bath (no water rinse after fixer).
+  bellini: {
+    name: "Bellini C-41 Kit",
+    short: "Bellini", temp: "{38C}", capacity: 16,
+    info: "Separate bleach and fixer. Very short bleach. No water wash after the fixer: stabilizer must be the last thing on the film.",
+    reuse: { type: "table", per: 4, tiers: { dev: [195, 210, 225, 240] }, official: true, note: "Bellini's table: developer steps up every 4 rolls per liter. Bleach and fix stay the same." },
+    push: null, pushNote: "Bellini publishes no push times. Edit the developer time below if you need to push.",
+    source: { text: "Bellini C-41 guide sheet. Some retailers list longer bleach and fix times, so check the sheet in your box." },
+    steps: [
+      { id: "presoak", name: "Prewarm", sub: "Warm the tank.", dur: 180, temp: "{100F}", agit: null, on: true,
+        note: "Prewarm the loaded tank at {38C}.", after: "Pour in the developer." },
+      { id: "dev", role: "dev", name: "Developer", sub: "Keep at {38C}.", dur: 195, temp: "{100F}", agit: { init: 15, every: 30 }, on: true,
+        note: "Invert for the first 15 s, then 5 s every 30 s.", after: "Pour the developer back. Pour in the bleach." },
+      { id: "bleach", name: "Bleach", sub: "Short step.", dur: 45, temp: "{90-100F}", agit: { init: 15, every: 30 }, on: true,
+        note: "Agitate on each beep.", after: "Pour the bleach back. Pour in the fixer." },
+      { id: "fix", name: "Fixer", sub: "", dur: 180, temp: "{90-100F}", agit: { init: 15, every: 30 }, on: true,
+        note: "Agitate on each beep.", after: "Pour the fixer back. Go straight to the stabilizer. Do not rinse in water." },
+      { id: "stab", name: "Stabilizer", sub: "Final bath. No water after.", dur: 30, temp: "Room temp", agit: { init: 10, every: 0 }, on: true,
+        note: "Soak 10 to 30 seconds.", after: "Hang the film to dry without rinsing." }
+    ]
+  },
+  // Flic Film: from the 1 liter kit instructions. Rinses after the stop and bleach are
+  // counted fills. No reuse rule or push times published.
+  flic: {
+    name: "Flic Film C-41 Kit",
+    short: "Flic Film", temp: "{102F}", capacity: null,
+    info: "Developer, stop, bleach, fixer, stabilizer. All baths warmed to {102F} for hand inversion.",
+    reuse: { type: "pct", pct: 2, official: false, note: "Flic Film publishes no reuse adjustment here. Using the common 2% per roll per liter rule." },
+    push: null, pushNote: "No push times in the kit sheet. Edit the developer time below if you need to push.",
+    source: { text: "Flic Film C-41 1 liter kit instructions." },
+    steps: [
+      { id: "dev", role: "dev", name: "Developer", sub: "4 inversions every 30 s.", dur: 210, temp: "{102F}", agit: A30, on: true,
+        note: "Continuous for the first 10 s, then 4 inversions every 30 s.", after: "Pour the developer back. Pour in the stop bath." },
+      { id: "stop", name: "Stop bath", sub: "Invert once, let stand.", dur: 30, temp: "{102F}", agit: { init: 3, every: 0 }, on: true,
+        note: "Invert once and let it stand.", after: "Pour the stop back." },
+      { id: "rinse1", type: "count", fills: 3, name: "Rinse", sub: "Exchange the water.", dur: 0, temp: "Warm water", agit: null, on: true,
+        note: "Fill the tank with water and dump.", after: "Pour in the bleach." },
+      { id: "bleach", name: "Bleach", sub: "", dur: 180, temp: "{102F}", agit: A30, on: true,
+        note: "Continuous for 10 s, then 4 inversions every 30 s.", after: "Pour the bleach back." },
+      { id: "rinse2", type: "count", fills: 3, name: "Rinse", sub: "Exchange the water.", dur: 0, temp: "Warm water", agit: null, on: true,
+        note: "Fill the tank with water and dump.", after: "Pour in the fixer." },
+      { id: "fix", name: "Fixer", sub: "", dur: 150, temp: "{102F}", agit: A30, on: true,
+        note: "Continuous for 10 s, then 4 inversions every 30 s.", after: "Pour the fixer back. Start the wash." },
+      { id: "wash", name: "Wash", sub: "Keep exchanging the water.", dur: 300, temp: "Warm", agit: null, on: true,
+        note: "Exchange the water through the whole time.", after: "Pour in the stabilizer." },
+      { id: "stab", name: "Stabilizer", sub: "", dur: 60, temp: "Room temp", agit: { init: 10, every: 0 }, on: true,
+        note: "Soak at room temperature.", after: "Hang the film to dry." }
+    ]
+  }
+};
+// Remjet is the black backing on motion picture film (ECN-2, like Vision3). It
+// needs its own hot-water removal step. It is defined once here and added to
+// every kit, but only shown when the film type is set to ECN-2.
+const REMJET = { id: "remjet", name: "Remjet removal", sub: "ECN-2 film only.", dur: 120, temp: "{80-102F}", agit: A30, on: true, ecn2: true,
+  note: "Hot water rinse to take off the remjet backing. Agitate hard, then gently wipe the base side if needed.", after: "Move on to the next step." };
+// It goes right before the last rinse, so the final rinse cleans off any loose remjet.
+Object.values(KITS).forEach(k => {
+  let at = k.steps.findIndex(s => s.final);
+  if (at < 0) at = k.steps.findIndex(s => s.id === "wash" || s.id === "stab");
+  k.steps.splice(at < 0 ? k.steps.length : at, 0, { ...REMJET });
+});
+
+/* ---------- languages ----------
+   English is written directly in the code and is the fallback for anything not
+   yet translated. Each other language is a list of "English text -> translation"
+   pairs, kept in its own file (i18n/xx.json) and placed here by build.py.
+   Keying by the English text keeps the code readable: what you see in the code
+   is what an English speaker sees.
+
+   Darkroom terms in every language follow the terminology checked against
+   native film-photography sources (Rollei/Tetenal German guides, French and
+   Spanish home-developing sites, Japanese/Korean/Chinese Wikipedia, and so on).
+   A native speaker's review of the full sentences is still recommended.
+
+   Translated text can contain:
+     {{name}}   a value filled in by the code, e.g. "Fill {{n}} of {{total}}"
+     {106F}     a temperature tag (see the kit data notes); left as is so the
+                temperature still converts to the chosen unit
+   speech: the language code given to the device's voice for spoken prompts. */
+const LANGS = {
+  en: { name: "English", speech: "en-US" },
+  de: { name: "Deutsch", speech: "de-DE" },
+  fr: { name: "Français", speech: "fr-FR" },
+  es: { name: "Español", speech: "es-ES" },
+  it: { name: "Italiano", speech: "it-IT" },
+  pt: { name: "Português", speech: "pt-BR" },
+  ja: { name: "日本語", speech: "ja-JP" },
+  ko: { name: "한국어", speech: "ko-KR" },
+  zh: { name: "简体中文", speech: "zh-CN" }
+};
+const I18N = /*I18N*/{};
+
+/* ---------- state ----------
+   "state" holds the settings that are saved between visits.
+   "steps" is the current kit's step list, with any of your edits applied.
+   The rest describe where the timer is right now and are never saved. */
+// Shortcut for finding one of the timer's own elements. It adds the "c41t-"
+// prefix so the code never grabs an element that belongs to a host website.
+const $ = (id) => document.getElementById("c41t-" + id);
+// Name of the browser storage slot. The version number lets a future change of
+// format start fresh instead of misreading old data.
+const STORE = "c41TimerV3";
+let state, steps;   // filled in once the loading helpers below exist
+// Where the run is. idx = position in the list of active steps.
+// phase: idle (not started) | running (clock counting) | paused |
+//        counting (rinse fills, no clock) | between (waiting for you to pour) | done
+let idx = -1, phase = "idle";
+// Timing. The clock is based on a target end time (endAt) rather than counting
+// ticks, because browsers slow down timers in background tabs; comparing with
+// the real time keeps the countdown accurate. remainMs holds the time left while paused.
+// lastSec/lastEl remember the last second already handled, so each sound plays once.
+// fillNo/fillTimer track counted rinses, including a timed first soak.
+let endAt = 0, remainMs = 0, lastSec = null, lastEl = 0, curDur = 0, fillNo = 0, fillTimer = false;
+// tick: the repeating timer; wakeLock: keeps the screen on; audio: the sound engine.
+let tick = null, wakeLock = null, audio = null;
+
+// ---- Loading saved settings safely (security finding #1) ----
+// Saved settings are checked field by field before use. Anything that is not the
+// expected type and range is replaced with the default, so damaged or tampered
+// data can neither inject markup nor stop the timer from starting.
+// Each helper below returns the saved value if it's valid. A missing value quietly
+// becomes the default (normal on a first visit). A present but invalid value also
+// becomes the default, and sets loadProblem so the page can say something was reset.
+let loadProblem = false;
+const isNum = (v) => typeof v === "number" && Number.isFinite(v);
+const intIn = (v, lo, hi, d) => (isNum(v) && Number.isInteger(v) && v >= lo && v <= hi) ? v : (v === undefined ? d : (loadProblem = true, d));
+const numIn = (v, lo, hi, d) => (isNum(v) && v >= lo && v <= hi) ? v : (v === undefined ? d : (loadProblem = true, d));
+const boolOr = (v, d) => typeof v === "boolean" ? v : (v === undefined ? d : (loadProblem = true, d));
+const oneOf = (v, list, d) => list.includes(v) ? v : (v === undefined ? d : (loadProblem = true, d));
+// Your edits to step times, kept per kit. Only steps that really exist in that kit
+// are accepted, and each value must pass the same checks as above.
+function cleanEdits(raw) {
+  const out = {};
+  if (raw === undefined) return out;
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) { loadProblem = true; return out; }
+  Object.keys(KITS).forEach(kitId => {
+    const list = raw[kitId];
+    if (list === undefined) return;
+    if (!Array.isArray(list)) { loadProblem = true; return; }
+    const known = KITS[kitId].steps.map(st => st.id);
+    out[kitId] = list.filter(e => e && typeof e === "object" && known.includes(e.id)).map(e => ({
+      id: e.id,
+      dur: intIn(e.dur, 0, 5999, undefined),
+      on: boolOr(e.on, undefined),
+      fills: intIn(e.fills, 1, 10, undefined)
+    }));
+  });
+  return out;
+}
+// Read settings from browser storage. Any failure (storage turned off, private
+// browsing, damaged data) falls back to defaults so the timer always opens.
+function load() {
+  const base = { lang: "en", unit: "F", kit: "fpp", film: "c41", push: 0, rolls: 0, tank: 2, vol: 1000, pct: null, beep: true, speak: true, edits: {} };
+  let s = null;
+  try {
+    const text = localStorage.getItem(STORE);
+    if (text) s = JSON.parse(text);
+  } catch (e) { loadProblem = true; }
+  if (!s || typeof s !== "object" || Array.isArray(s)) return base;
+  return {
+    lang: oneOf(s.lang, Object.keys(LANGS), base.lang),
+    unit: oneOf(s.unit, ["F", "C"], base.unit),
+    kit: oneOf(s.kit, Object.keys(KITS), base.kit),
+    film: oneOf(s.film, ["c41", "ecn2"], base.film),
+    push: intIn(s.push, 0, 2, base.push),
+    rolls: intIn(s.rolls, 0, 99, base.rolls),
+    tank: intIn(s.tank, 1, 10, base.tank),
+    vol: numIn(s.vol, 100, 5000, base.vol),
+    pct: s.pct === null ? null : numIn(s.pct, 0, 20, base.pct),
+    beep: boolOr(s.beep, base.beep),
+    speak: boolOr(s.speak, base.speak),
+    edits: cleanEdits(s.edits)
+  };
+}
+// Save settings plus this kit's step edits. Wrapped in try because some browsers
+// refuse storage (private mode, full storage); the timer then just won't remember.
+function save() {
+  state.edits[state.kit] = steps.map(s => ({ id: s.id, dur: s.dur, on: s.on, fills: s.fills }));
+  try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {}
+}
+// Build a kit's step list: its published steps, with your saved edits laid on top.
+function kitSteps(kitId) {
+  const saved = (state.edits || {})[kitId] || [];
+  return KITS[kitId].steps.map(d => {
+    const e = saved.find(x => x.id === d.id) || {};
+    return { ...d,
+      dur: e.dur !== undefined ? e.dur : d.dur,
+      on: e.on !== undefined ? e.on : d.on,
+      fills: e.fills !== undefined ? e.fills : d.fills };
+  });
+}
+// Load now. This sits below the checking helpers on purpose: they must exist
+// before load() can use them.
+state = load();
+steps = kitSteps(state.kit);
+const kit = () => KITS[state.kit];
+// el("b", {}, "text", child, ...) builds an element. Text is always set as text,
+// so nothing in it is ever treated as code.
+function el(tag, attrs, ...kids) {
+  const node = document.createElement(tag);
+  Object.entries(attrs || {}).forEach(([k, v]) => {
+    if (v === false || v === null || v === undefined) return;
+    if (k === "class") node.className = v;
+    else if (k === "text") node.textContent = v;
+    else node.setAttribute(k, v === true ? "" : String(v));
+  });
+  kids.forEach(c => node.append(c instanceof Node ? c : document.createTextNode(String(c))));
+  return node;
+}
+// Replace everything inside an element with new elements in one step.
+function fill(parent, ...kids) { parent.replaceChildren(...kids); }
+// ---- Translation ----
+// t("English text", { values }) returns the text in the chosen language, with
+// any {{name}} slots filled in. Anything without a translation stays English,
+// so a missing entry shows readable English rather than a blank or a code.
+function t(en, vars) {
+  const dict = I18N[state.lang];
+  let out = (dict && dict[en]) || en;
+  if (vars) out = out.replace(/\{\{(\w+)\}\}/g, (m, k) => (k in vars ? String(vars[k]) : m));
+  return out;
+}
+// Punctuation the code adds itself, matched to the language: Japanese and
+// Chinese use full-width marks (。、，：) instead of ".", "," and ":".
+const fullStop = () => (state.lang === "ja" || state.lang === "zh") ? "。" : ".";
+const listComma = () => state.lang === "ja" ? "、" : state.lang === "zh" ? "，" : ", ";
+const colon = () => (state.lang === "ja" || state.lang === "zh") ? "：" : ": ";
+// Second name for t(), for the one function that uses "t" for a number.
+const translate = (en, vars) => t(en, vars);
+// For counts: picks the "one" or "many" wording (1 roll / 3 rolls). Languages
+// without plural forms (Japanese, Korean, Chinese) simply translate both the same.
+function tn(n, one, many, vars) { return t(n === 1 ? one : many, Object.assign({ n }, vars || {})); }
+// Kit text: translate, then convert any temperatures to the chosen unit.
+const tk = (text) => tempText(t(text));
+// Fixed labels in the page are marked data-i18n. The English is remembered the
+// first time, so switching languages back and forth always starts from English.
+function renderStaticText() {
+  document.querySelectorAll(".c41t [data-i18n]").forEach(node => {
+    if (node.dataset.en === undefined) node.dataset.en = node.textContent.trim();
+    node.textContent = t(node.dataset.en);
+  });
+  // Tell browsers and screen readers which language the timer is in, so text is
+  // read with the right pronunciation and CJK text uses the right font shapes.
+  document.querySelector(".c41t").setAttribute("lang", state.lang === "zh" ? "zh-Hans" : state.lang);
+}
+
+// ---- Temperature units ----
+// Turn the temperature tags in a piece of text into the chosen unit.
+// Rounding: whole degrees for temperatures, because no kit asks for more
+// precision than its own unit gives (38°C = 100°F, 106°F = 41°C). Differences
+// round to the nearest half degree, since "±0.3°C" matters at that scale.
+// Defaults to Fahrenheit because that's what the kits sold in the US print first.
+function convertTemp(value, from, to, isDelta) {
+  if (from === to) return value;
+  if (isDelta) return to === "C" ? value / 1.8 : value * 1.8;
+  return to === "C" ? (value - 32) / 1.8 : value * 1.8 + 32;
+}
+function showNum(v, isDelta) {
+  const r = isDelta ? Math.round(v * 2) / 2 : Math.round(v);
+  return String(r);
+}
+function tempText(text) {
+  if (!text) return text;
+  const to = state.unit;
+  return String(text).replace(/\{(d?)(\d+(?:\.\d+)?)(?:-(\d+(?:\.\d+)?))?([FC])\}/g, (m, d, a, b, from) => {
+    const isDelta = d === "d";
+    // a difference keeps its own decimals when no conversion happens (±0.3°C stays ±0.3)
+    const one = (x) => from === to ? String(+x) : showNum(convertTemp(+x, from, to, isDelta), isDelta);
+    return (b !== undefined ? `${one(a)}–${one(b)}` : one(a)) + "°" + to;
+  });
+}
+// Seconds to "m:ss", e.g. 195 -> "3:15".
+const fmt = (sec) => { sec = Math.max(0, Math.round(sec)); return Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0"); };
+// Round to d decimals and drop trailing zeros, e.g. 2.50 -> "2.5".
+const trim = (n, d) => String(+n.toFixed(d));
+// True while a run is in progress. Settings are locked then, so a time can't
+// change halfway through a step.
+const locked = () => phase !== "idle" && phase !== "done";
+const isCount = (s) => s && s.type === "count";
+// The steps that will actually run: ticked ones, plus remjet only for ECN-2 film.
+function active() { return steps.filter(s => s.on && (!s.ecn2 || state.film === "ecn2")); }
+
+/* ---------- the math ----------
+   Developer time = base time, then the reuse adjustment, then the push
+   adjustment. Reuse comes first because it describes the chemistry, and
+   push describes what you want from the film; this matches how CineStill's
+   push table works for reused chemistry.
+
+   Two kinds of reuse rule, because kits publish them in two forms:
+     "pct"   (FPP, CineStill, Kodak, Flic): add a percentage per roll already
+             developed. The rate is per liter, so it is scaled by the batch
+             volume: 2% per roll in 1 liter = 4% in 500 ml = 1% in 2 liters.
+             A smaller batch wears out faster per roll.
+     "table" (Rollei, Tetenal, Bellini): times step up every few rolls,
+             following the kit's own table (every 4 rolls per liter, scaled
+             the same way by volume).
+   ---------------------------------------------------------------------- */
+// Percent added per roll. Your own number if you typed one; otherwise the kit's
+// rate scaled to your batch volume.
+function pctRate() {
+  const r = kit().reuse;
+  return state.pct !== null ? state.pct : r.pct * 1000 / state.vol;
+}
+// "Table" kits: how many rolls make up one row of the kit's table at this volume.
+function tierSize() { return Math.max(1, kit().reuse.per * state.vol / 1000); }
+// Which row of the table applies after this many rolls. Past the last row,
+// stay on the last row rather than guessing beyond the kit's own data.
+function tierIndex(rolls) {
+  const t = kit().reuse.tiers.dev;
+  return Math.min(t.length - 1, Math.floor(rolls / tierSize()));
+}
+// Rated capacity for your batch volume (scaled the same way), or null if unpublished.
+function capacity() { const c = kit().capacity; return c ? Math.round(c * state.vol / 1000) : null; }
+// Apply a push. "abs" kits publish push times for their base time (e.g. FPP
+// 3:00 -> 4:40), so the same ratio is applied to the reuse-adjusted time.
+// "add" kits publish a fixed extra time per stop.
+function pushTime(sec) {
+  const p = kit().push;
+  if (!p || state.push === 0) return sec;
+  if (p.mode === "abs") return sec * p.times[state.push] / p.base;
+  return sec + p.per * state.push;
+}
+// Time for a step given rolls already through the chemistry. Any edit you made
+// to the base time is kept: table kits add the table's difference from row one
+// to your base time, rather than replacing it.
+function timeFor(s, rolls) {
+  const r = kit().reuse;
+  let t = s.dur;
+  if (r.type === "table" && s.role && r.tiers[s.role]) {
+    const tiers = r.tiers[s.role];
+    t = s.dur + (tiers[tierIndex(rolls)] - tiers[0]);
+  }
+  if (s.role === "dev") {
+    if (r.type === "pct") t = t * (1 + pctRate() / 100 * rolls);
+    t = pushTime(t);
+  }
+  return Math.round(t);
+}
+// A step's time for the current run.
+const eff = (s) => timeFor(s, state.rolls);
+const devStep = () => steps.find(s => s.role === "dev");
+
+/* ---------- render ----------
+   These functions redraw the page from "state" and "steps". The page is
+   always drawn from the data, never edited piece by piece, so what you see
+   can't drift out of step with what the timer will actually do.
+   All text is placed with el() and fill(), never as raw HTML (finding #1). */
+function renderKitOptions() {
+  fill($("kit"), ...Object.entries(KITS).map(([id, k]) => el("option", { value: id }, t(k.name))));
+  // Language names stay in their own language, so anyone can find theirs.
+  fill($("lang"), ...Object.entries(LANGS).map(([id, l]) => el("option", { value: id }, l.name)));
+  $("lang").value = state.lang;
+  $("kit").value = state.kit;
+}
+// Only offer the push levels the kit actually publishes.
+function renderPushOptions() {
+  const p = kit().push;
+  const max = p ? (p.max || Object.keys(p.times || {}).length) : 0;
+  if (state.push > max) state.push = max;
+  const opts = [el("option", { value: "0" }, t("None (box speed)"))];
+  for (let i = 1; i <= max; i++) opts.push(el("option", { value: String(i) }, tn(i, "+{{n}} stop", "+{{n}} stops")));
+  fill($("push"), ...opts);
+  $("push").value = String(state.push);
+  $("pushHint").textContent = tk(p ? p.note : kit().pushNote);
+}
+
+// Settings panel: kit info, the developer time with its math written out,
+// a preview of the next run, and warnings.
+function renderSettings() {
+  const k = kit(), r = k.reuse, dev = devStep();
+  $("headSub").textContent = t("{{kit}} · developer at {{temp}}", { kit: t(k.short), temp: tk(k.temp) });
+  fill($("kitInfo"), el("b", {}, t(k.name) + "."), " " + tk(k.info));
+  const src = k.source;
+  fill($("sourceNote"), t("Base times:") + " ",
+    ...(src.url ? [el("a", { href: src.url, target: "_blank", rel: "noopener noreferrer" }, t(src.link))] : []),
+    tk(src.text) + " " + t("Always follow the sheet that came with your kit if it differs."));
+
+  // The per-roll % field only means something for percentage kits, so hide it otherwise.
+  const isPct = r.type === "pct";
+  $("pctWrap").style.display = isPct ? "" : "none";
+  if (isPct) {
+    $("pctHint").textContent = state.pct !== null ? t("Your own rate. Change the volume to reset it.") : t("Set from volume: {{pct}}% per roll per liter.", { pct: r.pct });
+    if (document.activeElement !== $("pct")) $("pct").value = trim(pctRate(), 2);
+  }
+
+  // Write out each step of the math as a line, so the result can be checked by hand.
+  // "secs" is the running developer time in seconds as each adjustment is applied.
+  const tr = translate;
+  const items = [];
+  let secs = dev.dur;
+  items.push(tr("Base time (fresh): {{time}}", { time: fmt(secs) }));
+  if (r.type === "table") {
+    const size = tierSize(), i = tierIndex(state.rolls), lo = Math.round(i * size) + 1, hi = Math.round((i + 1) * size);
+    const tiers = r.tiers.dev;
+    secs = dev.dur + (tiers[i] - tiers[0]);
+    items.push(i === 0 ? tr("Rolls {{lo}}–{{hi}} of the batch: no extra time", { lo, hi })
+                       : tr("Rolls {{lo}}–{{hi}} of the batch: +{{extra}} → {{time}}", { lo, hi, extra: fmt(tiers[i] - tiers[0]), time: fmt(secs) }));
+  } else {
+    const add = pctRate() * state.rolls;
+    if (state.rolls > 0) {
+      const f = 1 + add / 100;
+      items.push(tn(state.rolls, "{{n}} roll × {{pct}}% = +{{add}}% → {{time}} × {{f}} = {{result}}", "{{n}} rolls × {{pct}}% = +{{add}}% → {{time}} × {{f}} = {{result}}",
+        { pct: trim(pctRate(), 2), add: trim(add, 1), time: fmt(secs), f: trim(f, 3), result: fmt(secs * f) }));
+      secs = secs * f;
+    } else items.push(tr("Fresh batch: no extra time"));
+  }
+  if (state.push > 0 && k.push) {
+    const p = k.push;
+    const pushed = pushTime(secs);
+    items.push(p.mode === "abs"
+      ? tr("Push +{{stops}}: × {{ratio}} ({{from}} → {{to}} in the kit's chart) = {{time}}", { stops: state.push, ratio: trim(p.times[state.push] / p.base, 3), from: fmt(p.base), to: fmt(p.times[state.push]), time: fmt(pushed) })
+      : tr("Push +{{stops}}: +{{extra}} = {{time}}", { stops: state.push, extra: fmt(p.per * state.push), time: fmt(pushed) }));
+  }
+  $("devBig").textContent = fmt(eff(dev));
+  fill($("devMath"), ...items.map(x => el("li", {}, x)));
+
+  // Other steps that change with reuse (blix in table kits) get their own line.
+  const blix = steps.find(s => s.role === "blix");
+  const oa = $("otherAdj");
+  if (blix && r.type === "table" && r.tiers.blix) {
+    oa.hidden = false;
+    oa.textContent = eff(blix) !== blix.dur
+      ? tr("{{step}} for this run: {{time}} (base {{base}}, longer because of reuse).", { step: tr(blix.name), time: fmt(eff(blix)), base: fmt(blix.dur) })
+      : tr("{{step}} for this run: {{time}}.", { step: tr(blix.name), time: fmt(eff(blix)) });
+  } else oa.hidden = true;
+
+  // Preview the next run, so you know the time before you start it.
+  const after = state.rolls + state.tank;
+  const nextDev = timeFor(dev, after);
+  let next = (after === 1 ? tr("After this run the batch is at 1 roll. Next run's developer: {{time}}", { time: fmt(nextDev) })
+                          : tr("After this run the batch is at {{n}} rolls. Next run's developer: {{time}}", { n: after, time: fmt(nextDev) }));
+  if (blix && r.type === "table" && r.tiers.blix) next += `${listComma()}${tr(blix.name)}${colon()}${fmt(timeFor(blix, after))}`;
+  $("devNext").textContent = next + fullStop();
+
+  // Warnings: past the kit's rated capacity, an unofficial reuse rule, or off the end
+  // of the kit's table.
+  const cap = capacity(), w = $("devWarn");
+  const msgs = [];
+  if (cap && after > cap) msgs.push(tr("This run takes the batch past the kit's rating of {{cap}} rolls for {{vol}} ml. Results may shift; use fresh chemistry for film that matters.", { cap, vol: state.vol }));
+  if (!r.official) msgs.push(tr(r.note));
+  if (r.type === "table" && state.rolls >= r.tiers.dev.length * tierSize()) msgs.push(tr("You're past the last row of the kit's reuse table, so the time stays at the last row."));
+  w.hidden = msgs.length === 0;
+  w.textContent = msgs.join(" ");
+
+  $("rollCount").textContent = cap ? tr("{{n}} / {{cap}} rolls", { n: state.rolls, cap }) : tn(state.rolls, "{{n}} roll", "{{n}} rolls");
+  $("meter").style.display = cap ? "" : "none";
+  if (cap) {
+    $("meterFill").style.width = Math.min(100, state.rolls / cap * 100) + "%";
+    $("meter").classList.toggle("high", state.rolls >= cap - 2);
+  }
+  if (document.activeElement !== $("prevRolls")) $("prevRolls").value = state.rolls;
+  // Lock settings during a run so a time can't change mid-step.
+  ["kit", "filmType", "push", "prevRolls", "tankRolls", "vol", "pct", "newBatch", "restoreBtn", "clearSaved"].forEach(id => { $(id).disabled = locked(); });
+  if (!k.push) $("push").disabled = true;
+}
+
+// Step list: built element by element. Each step gets a checkbox to include it,
+// its name and temperature, and either minutes:seconds or a fill count.
+// Typed numbers are kept in range (0-99 min, 0-59 s, 1-10 fills).
+function renderSteps() {
+  const list = $("steps");
+  const act = active(); const cur = act[idx];
+  const items = [];
+  steps.forEach(s => {
+    if (s.ecn2 && state.film !== "ecn2") return;
+    const pos = act.indexOf(s);
+    let cls = "";
+    if (!s.on) cls = "off";
+    else if (s === cur && locked()) cls = "current";
+    else if (pos > -1 && (pos < idx || phase === "done")) cls = "finished";
+    const dis = locked();
+    const m = Math.floor(s.dur / 60), sec = s.dur % 60;
+    const adjusted = !isCount(s) && eff(s) !== s.dur;
+    const name = t(s.name);
+    const box = el("input", { type: "checkbox", id: "c41t-on-" + s.id, checked: s.on, disabled: dis, "aria-label": t("Include {{step}}", { step: name }) });
+    const label = el("label", { class: "t", for: "c41t-on-" + s.id },
+      name + " ", el("span", { class: "sub" }, "· " + tk(s.temp)),
+      el("small", {}, adjusted ? el("span", { class: "adj" }, t("Runs at {{time}} with your settings.", { time: fmt(eff(s)) })) : tk(s.sub)));
+    let dur;
+    if (isCount(s)) {
+      const f = el("input", { id: "c41t-f-" + s.id, type: "number", inputmode: "numeric", min: 1, max: 10, value: s.fills, disabled: dis, "aria-label": t("{{step}} number of fills", { step: name }) });
+      f.addEventListener("change", e => { s.fills = Math.min(10, Math.max(1, parseInt(e.target.value, 10) || 3)); save(); renderAll(); });
+      dur = el("span", { class: "dur" }, f, " " + t("fills"));
+    } else {
+      const mi = el("input", { id: "c41t-m-" + s.id, type: "number", inputmode: "numeric", min: 0, max: 99, value: m, disabled: dis, "aria-label": t("{{step}} minutes", { step: name }) });
+      const si = el("input", { id: "c41t-s-" + s.id, type: "number", inputmode: "numeric", min: 0, max: 59, value: String(sec).padStart(2, "0"), disabled: dis, "aria-label": t("{{step}} seconds", { step: name }) });
+      const upd = () => {
+        const mm = Math.min(99, Math.max(0, parseInt(mi.value || "0", 10) || 0));
+        const ss = Math.min(59, Math.max(0, parseInt(si.value || "0", 10) || 0));
+        s.dur = mm * 60 + ss; save(); renderAll();
+      };
+      mi.addEventListener("change", upd); si.addEventListener("change", upd);
+      dur = el("span", { class: "dur" }, mi, ":", si);
+    }
+    box.addEventListener("change", e => { s.on = e.target.checked; save(); renderAll(); });
+    items.push(el("li", { class: cls || null }, box, label, dur));
+  });
+  fill(list, ...items);
+}
+
+function setStatus(text, cls) { const el = $("status"); el.textContent = text; el.className = "status" + (cls ? " " + cls : ""); }
+
+// The clock panel. What it shows depends on the phase: the first step before
+// starting, the countdown while running, the fill count during a rinse, and
+// what to do next while waiting between steps.
+function renderClock() {
+  const act = active();
+  $("clock").classList.remove("agitate", "drain");
+  const main = $("mainBtn"), skip = $("skipBtn");
+  if (phase === "idle") {
+    const s = act[0];
+    $("stepName").textContent = s ? t(s.name) : t("No steps");
+    $("stepTemp").textContent = s ? tk(s.temp) : "";
+    $("digits").textContent = s ? (isCount(s) ? (s.firstDur ? fmt(s.firstDur) : s.fills + "×") : fmt(eff(s))) : "0:00";
+    $("bar").style.width = "0";
+    $("stepNote").textContent = s ? tk(s.note) : "";
+    const nR = act.filter(isCount).length;
+    const timed = fmt(act.reduce((a, b) => a + (isCount(b) ? (b.firstDur || 0) : eff(b)), 0));
+    setStatus(nR === 0 ? t("Bring chemistry to {{temp}}, then press Start. Timed steps: {{time}}.", { temp: tk(kit().temp), time: timed })
+            : tn(nR, "Bring chemistry to {{temp}}, then press Start. Timed steps: {{time}}, plus {{n}} rinse.",
+                     "Bring chemistry to {{temp}}, then press Start. Timed steps: {{time}}, plus {{n}} rinses.", { temp: tk(kit().temp), time: timed }));
+    main.textContent = t("Start"); main.disabled = !s; skip.disabled = true;
+    return;
+  }
+  if (phase === "done") {
+    $("stepName").textContent = t("Finished");
+    $("stepTemp").textContent = "";
+    $("digits").textContent = "0:00";
+    $("bar").style.width = "100%";
+    $("stepNote").textContent = t("Hang the film to dry. Log the rolls so the next run's times are right.");
+    setStatus(t("All steps done."), "done");
+    main.textContent = tn(state.tank, "Log {{n}} roll and start over", "Log {{n}} rolls and start over"); main.disabled = false; skip.disabled = true;
+    return;
+  }
+  const s = act[idx];
+  $("stepName").textContent = t(s.name);
+  $("stepTemp").textContent = tk(s.temp);
+  skip.disabled = false;
+  if (phase === "counting") {
+    $("digits").textContent = `${fillNo}/${s.fills}`;
+    $("bar").style.width = ((fillNo - 1) / s.fills * 100) + "%";
+    $("stepNote").textContent = tk(s.note);
+    setStatus(t("Fill {{n}} of {{total}}: fill with water, agitate, dump.", { n: fillNo, total: s.fills }), "agitate");
+    main.textContent = fillNo < s.fills ? t("Fill {{n}} done", { n: fillNo }) : t("{{step}} done", { step: t(s.name) });
+    return;
+  }
+  if (phase === "between") {
+    $("digits").textContent = isCount(s) ? (s.firstDur ? fmt(s.firstDur) : s.fills + "×") : fmt(eff(s));
+    $("bar").style.width = "0";
+    $("stepNote").textContent = tk(s.note);
+    main.textContent = t("Start {{step}}", { step: t(s.name) });
+    return;
+  }
+  main.textContent = phase === "paused" ? t("Resume") : t("Pause");
+}
+
+// Redraw everything. Called after any change; the page is small enough that a
+// full redraw is instant and much simpler than tracking what changed.
+function renderAll() { renderStaticText(); renderKitOptions(); renderPushOptions(); renderSettings(); renderSteps(); renderClock(); renderVoiceHint(); }
+
+/* ---------- sound ----------
+   Sounds are generated in the browser, not loaded from files, so there is
+   nothing to download and nothing for the security policy to allow.
+   Browsers only allow sound after a tap, so the sound engine is created on
+   the first button press. */
+function ensureAudio() {
+  if (audio) { if (audio.state === "suspended") audio.resume().catch(() => {}); return; }
+  try { audio = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { audio = null; }
+}
+// How far ahead of "now" every sound is scheduled, in seconds (see tone()).
+const LEAD = 0.05;
+// Play one short tone. Fading in and out avoids the click a sudden start or stop
+// makes. "to" slides the pitch down, which is what makes the knock sound hollow.
+function tone(freq, start, len, opts) {
+  if (!audio) return;
+  // The browser can pause the sound engine (for example after the screen sleeps).
+  // Wake it so this sound isn't lost.
+  if (audio.state === "suspended") audio.resume().catch(() => {});
+  const o2 = Object.assign({ type: "sine", gain: 0.4, attack: 0.02, to: null }, opts || {});
+  const o = audio.createOscillator(), g = audio.createGain();
+  o.type = o2.type;
+  // A sound set to start "right now" can already be a few milliseconds late by the
+  // time the browser renders it, which cuts off its start (one knock sounds clipped).
+  // Scheduling 50 ms ahead keeps every sound whole without an audible delay.
+  const t = audio.currentTime + LEAD + start;
+  o.frequency.setValueAtTime(freq, t);
+  if (o2.to) o.frequency.exponentialRampToValueAtTime(o2.to, t + len);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(o2.gain, t + o2.attack);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+  o.connect(g).connect(audio.destination); o.start(t); o.stop(t + len + 0.05);
+}
+// The timer's sound vocabulary. Each cue differs in pitch, length and rhythm so
+// they can be told apart without looking:
+//   tick     soft and high: 5-second countdown before an agitation
+//   agitate  double beep: start agitating now (also starts each step)
+//   tock     low knock, once a second: invert once per knock
+//   drain    three beeps: 10 seconds left, start pouring out
+//   end      one long tone: step finished
+function beep(kind) {
+  if (!state.beep || !audio) return;
+  // tick: soft, high and very short. Counts down the 5 seconds before an agitation.
+  if (kind === "tick") { tone(2400, 0, .03, { gain: 0.07, attack: 0.002 }); }
+  // tock: low, hollow woodblock knock. One per second while you invert.
+  else if (kind === "tock") { tone(420, 0, .09, { type: "triangle", gain: 0.5, attack: 0.003, to: 260 }); }
+  else if (kind === "agitate") { tone(880, 0, .15); tone(880, .22, .15); }
+  else if (kind === "drain") { tone(660, 0, .2); tone(660, .3, .2); tone(660, .6, .2); }
+  else if (kind === "end") { tone(1046, 0, .9); }
+}
+// ---- Spoken prompts ----
+// Spoken prompts use the voices already installed on the phone or computer
+// (the browser's speech feature). Nothing is downloaded, so every language
+// costs zero extra space or data. The trade-off is that the voice depends on
+// the device: most phones and computers include voices for all nine languages,
+// but some don't.
+// If the device has no voice for the chosen language, the timer stays silent
+// rather than reading the text in the wrong voice (an English voice reading
+// Japanese text is unintelligible). Beeps and knocks still play either way.
+function voiceFor(lang) {
+  try {
+    const want = LANGS[lang].speech.toLowerCase();
+    const base = want.split("-")[0];
+    const voices = speechSynthesis.getVoices();
+    // Prefer an exact match (pt-BR), then any voice of the same language (pt-PT).
+    return voices.find(v => v.lang.toLowerCase().replace("_", "-") === want)
+        || voices.find(v => v.lang.toLowerCase().replace("_", "-").split("-")[0] === base) || null;
+  } catch (e) { return null; }
+}
+// Browsers load their voice list a moment after the page opens, so "no voice"
+// is only decided once the list has arrived.
+let voicesKnown = false;
+function voicesReady() {
+  try { return speechSynthesis.getVoices().length > 0; } catch (e) { return false; }
+}
+function say(text) {
+  if (!state.speak) return;
+  try {
+    const voice = voiceFor(state.lang);
+    if (!voice && voicesReady()) return;   // no voice for this language: stay quiet
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = LANGS[state.lang].speech;
+    if (voice) u.voice = voice;
+    // Any queued speech is cancelled first so prompts never pile up.
+    speechSynthesis.cancel();
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+// Tell the person when spoken prompts can't work in their language on this device.
+function renderVoiceHint() {
+  const h = $("voiceHint");
+  const missing = state.speak && voicesKnown && !voiceFor(state.lang);
+  h.hidden = !missing;
+  if (missing) h.textContent = t("This device has no voice for this language, so spoken prompts are off. Sounds still play.");
+}
+try {
+  const onVoices = () => { voicesKnown = voicesReady(); renderVoiceHint(); };
+  speechSynthesis.addEventListener("voiceschanged", onVoices);
+  onVoices();
+} catch (e) {}
+// Keep the screen from sleeping during a run, where the device supports it.
+// Failure is harmless, so it is ignored.
+async function keepAwake(on) {
+  try {
+    if (on && !wakeLock && navigator.wakeLock) wakeLock = await navigator.wakeLock.request("screen");
+    if (!on && wakeLock) { await wakeLock.release(); wakeLock = null; }
+  } catch (e) { wakeLock = null; }
+}
+
+/* ---------- timing ---------- */
+// Start the current step. Three kinds of step:
+//   counted rinse with a timed first soak (FPP pre-wash): runs the clock for
+//     the soak, then switches to counting fills
+//   counted rinse: no clock, you tap once per fill
+//   timed step: runs the clock for this run's computed time
+function startStep() {
+  const s = active()[idx];
+  if (isCount(s) && s.firstDur) {
+    fillNo = 1; fillTimer = true;
+    curDur = s.firstDur;
+    remainMs = curDur * 1000; endAt = Date.now() + remainMs; lastSec = null; lastEl = 0;
+    phase = "running";
+    const mins = curDur / 60;
+    const standFor = Number.isInteger(mins) ? tn(mins, "{{n}} minute", "{{n}} minutes") : tn(curDur, "{{n}} second", "{{n}} seconds");
+    say(t("{{step}}. First fill, let stand for {{time}}.", { step: t(s.name), time: standFor }));
+    beep("agitate");
+    run(); renderAll(); return;
+  }
+  if (isCount(s)) {
+    phase = "counting"; fillNo = 1;
+    say(t("{{step}}. {{n}} fills.", { step: t(s.name), n: s.fills }));
+    keepAwake(true); renderAll(); return;
+  }
+  curDur = eff(s);
+  remainMs = curDur * 1000; endAt = Date.now() + remainMs; lastSec = null; lastEl = 0;
+  phase = "running";
+  const m = Math.floor(curDur / 60), sc = curDur % 60;
+  const spoken = [m ? tn(m, "{{n}} minute", "{{n}} minutes") : "", sc ? tn(sc, "{{n}} second", "{{n}} seconds") : ""].filter(Boolean).join(" ");
+  say(t("{{step}}. {{time}}.", { step: t(s.name), time: spoken }));
+  beep("agitate");
+  run(); renderAll();
+}
+// Check the clock 10 times a second. Smooth enough for the display, and light on battery.
+function run() { clearInterval(tick); tick = setInterval(update, 100); update(); keepAwake(true); }
+
+// Runs every tick: update the countdown, work out what you should be doing
+// right now, and play any sound due this second.
+function update() {
+  if (phase !== "running") return;
+  const s = active()[idx];
+  const left = (endAt - Date.now()) / 1000;
+  const elapsed = curDur - left;
+  const sec = Math.ceil(left);
+  $("digits").textContent = fmt(Math.max(0, sec));
+  $("bar").style.width = Math.min(100, elapsed / curDur * 100) + "%";
+  // Pour-out warning: 10 s before the end, or a third of the step for very short steps.
+  const drainAt = Math.min(10, Math.floor(curDur / 3));
+  const ag = s.agit;
+  const draining = sec <= drainAt && sec > 0;
+  // Agitation window: up to 5 s of each cycle (about 4 inversions).
+  const win = ag && ag.every ? Math.min(5, ag.every / 3) : 0;
+  const inInit = ag && elapsed < ag.init;
+  const cyc = ag && ag.every ? Math.floor(elapsed / ag.every) * ag.every : 0;
+  // A cycle only counts if it starts after the opening agitation ends, so a kit like
+  // Kodak (30 s opening, then every 15 s) doesn't get a cycle glued onto the opening.
+  const inCycle = ag && ag.every && cyc > ag.init && (elapsed - cyc) < win;
+  const agitating = !draining && (inInit || inCycle);
+  $("clock").classList.toggle("agitate", !!agitating);
+  $("clock").classList.toggle("drain", draining);
+  if (draining) setStatus(t("Start pouring out. {{n}} s left.", { n: sec }), "drain");
+  else if (inInit) setStatus(t("Agitate continuously for the first {{n}} seconds.", { n: ag.init }), "agitate");
+  else if (inCycle) setStatus(t("Agitate now: invert on each knock."), "agitate");
+  else if (ag && ag.every) {
+    const nxt = nextAgitation(ag, elapsed), inS = Math.ceil(nxt - elapsed);
+    if (nxt < curDur - drainAt && inS <= 5) setStatus(t("Get ready: invert in {{n}}…", { n: inS }));
+    else setStatus(nxt < curDur - drainAt ? t("Rest. Next agitation in {{n}} s.", { n: inS }) : t("Rest. No more agitation in this step."));
+  }
+  else setStatus(t("Let it sit."));
+  if (fillTimer && !draining) setStatus(t("First fill (1 of {{total}}): let stand.", { total: s.fills }));
+  // Pour-out cue plays once, on the second it becomes due.
+  if (lastSec !== null && sec !== lastSec && sec === drainAt && drainAt > 0) { beep("drain"); say(t("Start pouring out")); }
+  lastSec = sec;
+  // Agitation sounds: at most one per whole second. If the browser paused the page
+  // (screen off, other tab) and seconds were skipped, only the current second's
+  // sound plays; replaying the missed ones would be a confusing burst of noise.
+  const e = Math.floor(elapsed);
+  if (ag && e > lastEl) agitationSound(ag, e, curDur - drainAt);
+  lastEl = Math.max(lastEl, e);
+  if (left <= 0) finishStep();
+}
+
+// First agitation start strictly after time t (seconds into the step)
+function nextAgitation(ag, t) {
+  if (!ag.every) return Infinity;
+  return (Math.floor(Math.max(t, ag.init) / ag.every) + 1) * ag.every;
+}
+// Sound for second k of a step: knock while inverting, soft ticks for the 5 s before, tone at the start
+function agitationSound(ag, k, drainStart) {
+  if (k >= drainStart) return;
+  const win = ag.every ? Math.min(5, ag.every / 3) : 0;
+  if (k < ag.init) { beep("tock"); return; }
+  if (ag.every) {
+    const c = k - (k % ag.every), into = k - c;
+    if (c > ag.init && into === 0) { beep("agitate"); return; }
+    if (c > ag.init && into < win) { beep("tock"); return; }
+    const nxt = nextAgitation(ag, k);
+    if (nxt < drainStart && nxt - k <= 5) beep("tick");
+  }
+}
+
+// End the current step: move from a timed soak to its fills, finish the run,
+// or wait between steps for you to pour. The timer never starts the next step
+// by itself, because pouring takes a different amount of time for everyone.
+function finishStep() {
+  clearInterval(tick);
+  beep("end");
+  const act = active(), s = act[idx];
+  if (fillTimer) {
+    fillTimer = false;
+    if (s.fills > 1) {
+      phase = "counting"; fillNo = 2;
+      say(t("Dump. Fill 2.")); renderAll(); return;
+    }
+  }
+  if (idx >= act.length - 1) {
+    phase = "done"; keepAwake(false); say(t("Done. Hang the film to dry."));
+    renderAll(); return;
+  }
+  idx++; phase = "between";
+  const next = act[idx];
+  renderAll();
+  const afterText = s.id === "remjet" ? t("Move on to {{step}}.", { step: t(next.name) }) : tk(s.after);
+  setStatus(t("{{after}} Then press Start {{step}}.", { after: afterText, step: t(next.name) }));
+  say(t("{{step}} done. {{after}}", { step: t(s.name), after: afterText }));
+}
+
+/* ---------- controls ----------
+   One main button does whatever comes next (Start, Pause, Resume, Fill done,
+   Log rolls), so there is only ever one thing to press. ensureAudio() runs on
+   every press because browsers only allow sound after a tap. */
+$("mainBtn").addEventListener("click", () => {
+  ensureAudio();
+  if (phase === "idle") { idx = 0; startStep(); }
+  else if (phase === "between") startStep();
+  else if (phase === "counting") {
+    const s = active()[idx];
+    if (fillNo >= s.fills) { finishStep(); return; }
+    fillNo++; beep("agitate"); say(t("Fill {{n}}", { n: fillNo })); renderAll();
+  }
+  else if (phase === "running") { remainMs = endAt - Date.now(); phase = "paused"; clearInterval(tick); renderAll(); setStatus(t("Paused.")); }
+  else if (phase === "paused") { endAt = Date.now() + remainMs; phase = "running"; run(); renderAll(); }
+  // Finishing a run adds the tank's rolls to the batch count, so the next run's time is right.
+  else if (phase === "done") { state.rolls += state.tank; save(); phase = "idle"; idx = -1; renderAll(); }
+});
+$("skipBtn").addEventListener("click", () => {
+  ensureAudio();
+  if (phase === "running" || phase === "paused" || phase === "counting") { finishStep(); return; }
+  if (phase === "between") {
+    const act = active();
+    if (idx >= act.length - 1) { phase = "done"; keepAwake(false); renderAll(); return; }
+    idx++; renderAll(); setStatus(t("Skipped. Press Start {{step}} when ready.", { step: t(act[idx].name) }));
+  }
+});
+$("resetBtn").addEventListener("click", () => {
+  clearInterval(tick); phase = "idle"; idx = -1; fillTimer = false; keepAwake(false);
+  try { speechSynthesis.cancel(); } catch (e) {}
+  renderAll();
+});
+
+// Read a number from a field and keep it in range; fall back to d if it isn't a number.
+const num = (el, lo, hi, d) => { const v = parseFloat(el.value); return isNaN(v) ? d : Math.min(hi, Math.max(lo, v)); };
+// Switching kits: save the old kit's edits first, then load the new kit's.
+// A typed per-roll % is cleared because it belonged to the old kit's rule.
+$("kit").addEventListener("change", e => {
+  save();
+  state.kit = e.target.value; state.pct = null;
+  steps = kitSteps(state.kit);
+  save(); renderAll();
+});
+// Switching language redraws every word. Settings and times are unchanged.
+$("lang").addEventListener("change", e => { state.lang = e.target.value; save(); renderUnit(); renderAll(); });
+// Switching units only changes how temperatures are shown; nothing is recalculated,
+// so it stays available during a run.
+function setUnit(u) { state.unit = u; save(); renderUnit(); renderAll(); }
+$("unit").addEventListener("click", () => setUnit(state.unit === "C" ? "F" : "C"));
+// Tapping the °F or °C label picks that unit directly.
+$("unitF").addEventListener("click", () => setUnit("F"));
+$("unitC").addEventListener("click", () => setUnit("C"));
+$("filmType").addEventListener("change", e => { state.film = e.target.value; save(); renderAll(); });
+$("push").addEventListener("change", e => { state.push = parseInt(e.target.value, 10); save(); renderAll(); });
+// Number fields update live as you type ("input"), and tidy the shown value
+// when you leave the field ("change"), so typing is never fought mid-number.
+$("prevRolls").addEventListener("input", e => { state.rolls = Math.round(num(e.target, 0, 99, 0)); save(); renderAll(); });
+$("prevRolls").addEventListener("change", e => { e.target.value = state.rolls; });
+$("tankRolls").addEventListener("input", e => { state.tank = Math.round(num(e.target, 1, 10, 1)); save(); renderAll(); });
+$("tankRolls").addEventListener("change", e => { e.target.value = state.tank; });
+// Changing volume resets the per-roll % to the kit's rate for that volume.
+$("vol").addEventListener("input", e => {
+  const v = parseFloat(e.target.value);
+  if (isNaN(v) || v < 100) return;
+  state.vol = Math.min(5000, v); state.pct = null; save(); renderAll();
+});
+$("vol").addEventListener("change", e => { e.target.value = state.vol; });
+$("pct").addEventListener("input", e => { state.pct = num(e.target, 0, 20, 2); save(); renderAll(); });
+$("pct").addEventListener("change", e => { e.target.value = trim(pctRate(), 2); });
+$("beepOn").addEventListener("change", e => { state.beep = e.target.checked; save(); });
+$("speakOn").addEventListener("change", e => { state.speak = e.target.checked; save(); renderVoiceHint(); });
+// Sample button: plays each sound once so you can set the volume. Sound is
+// switched on just for the sample, then put back the way you had it.
+$("testSound").addEventListener("click", () => {
+  ensureAudio();
+  if (!audio) return;
+  const was = state.beep; state.beep = true;
+  const seq = ["tick", "tick", "tick", "tick", "tick", "agitate", "tock", "tock", "tock", "tock"];
+  seq.forEach((k, i) => setTimeout(() => beep(k), i * 1000));
+  setTimeout(() => { state.beep = was; }, seq.length * 1000);
+});
+// Recovery button: wipe saved settings and start clean (finding #1).
+$("clearSaved").addEventListener("click", () => {
+  if (locked()) return;
+  try { localStorage.removeItem(STORE); } catch (e) {}
+  state = load();
+  steps = kitSteps(state.kit);
+  $("loadNotice").hidden = true;
+  syncControls(); renderAll();
+});
+$("newBatch").addEventListener("click", () => { state.rolls = 0; save(); renderAll(); });
+$("restoreBtn").addEventListener("click", () => {
+  if (locked()) return;
+  steps = KITS[state.kit].steps.map(d => ({ ...d })); save(); renderAll();
+});
+// When you come back to the page, ask again to keep the screen awake (browsers
+// drop the request when a page is hidden) and update the clock right away.
+document.addEventListener("visibilitychange", () => { if (!document.hidden && phase === "running") { wakeLock = null; keepAwake(true); update(); } });
+
+// Show the switch in the saved position.
+function renderUnit() {
+  const c = state.unit === "C";
+  $("unit").setAttribute("aria-checked", c ? "true" : "false");
+  $("unitSr").textContent = c ? t("Celsius") : t("Fahrenheit");
+  $("unitF").classList.toggle("on", !c);
+  $("unitC").classList.toggle("on", c);
+}
+// Put saved values into the form fields.
+function syncControls() {
+  renderKitOptions();
+  renderUnit();
+  $("filmType").value = state.film;
+  $("tankRolls").value = state.tank;
+  $("vol").value = state.vol;
+  $("beepOn").checked = state.beep;
+  $("speakOn").checked = state.speak;
+}
+// Tell the user if anything saved had to be reset, so a changed roll count is never a silent surprise.
+if (loadProblem) {
+  const n = $("loadNotice");
+  n.textContent = t("Some saved settings were damaged or unexpected, so those were reset to defaults. Check your roll count and step times.");
+  n.hidden = false;
+}
+// Start up: fill in the fields and draw the page.
+syncControls();
+renderAll();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,241 @@
+0|+{{n}} paso
+1|+{{n}} pasos
+2|. Tiempos de forzado de la hoja del kit ECN-2 de FPP.
+3|30 s de agitación al inicio, luego 2 s cada 15 s.
+4|30 s al inicio, luego 2 s cada 30 s.
+5|30 s al inicio, luego 5 s cada 30 s.
+6|4 inversiones cada 30 s.
+7|Un tanque Paterson de 2 espirales admite 2.
+8|Tras esta tanda, el baño llevará 1 carrete. Revelador en la próxima tanda: {{time}}
+9|Tras esta tanda, el baño llevará {{n}} carretes. Revelador en la próxima tanda: {{time}}
+10|Agitar de forma continua los primeros {{n}} segundos.
+11|Agitar los primeros 15 segundos y dejar reposar.
+12|Agitar los primeros 30 s y dejar reposar.
+13|Agita ahora: una inversión con cada golpe.
+14|Agitar con cada pitido.
+15|Todos los pasos terminados.
+16|Si hay diferencias, sigue siempre la hoja de tu kit.
+17|Tiempo base (químico nuevo): {{time}}
+18|Tiempos base:
+19|Hoja del kit Bellini C-41. Algunas tiendas indican tiempos de blanqueo y fijado más largos, así que revisa la hoja de tu caja.
+20|Bellini no publica tiempos de forzado. Ajusta abajo el tiempo de revelador si necesitas forzar.
+21|Tabla de Bellini: el tiempo de revelador sube cada 4 carretes por litro. Blanqueador y fijador no cambian.
+22|Blanqueador
+23|Blix
+24|Lleva los químicos a {{temp}} y pulsa Iniciar. Pasos con tiempo: {{time}}, más {{n}} enjuague.
+25|Lleva los químicos a {{temp}} y pulsa Iniciar. Pasos con tiempo: {{time}}, más {{n}} enjuagues.
+26|Lleva los químicos a {{temp}} y pulsa Iniciar. Pasos con tiempo: {{time}}.
+27|C-41 (Portra, Gold, Ektar…)
+28|Temporizador de revelado C-41
+29|Celsius
+30|Cambiar el agua al menos 2 veces.
+31|Cambiar el agua al menos dos veces.
+32|Cambia todas las temperaturas de la página.
+33|Químicos
+34|Página del kit CineStill Cs41 e instrucciones
+35|Según CineStill, un prelavado retrasa el inicio del revelado unos 15 segundos.
+36|Tiempos de CineStill a {102F}: 4:33 para +1, 6:08 para +2.
+37|Regla de CineStill: +2 % por carrete ya revelado en un cuarto de galón (4 % en una pinta).
+38|Borrar todos los ajustes guardados
+39|10 s continuos, luego 4 inversiones cada 30 s.
+40|Continuo los primeros 10 s, luego 4 inversiones cada 30 s.
+41|Cada carrete de 35 mm o 120 cuenta como uno.
+42|Revelador
+43|Revelador y blix. El estabilizador es opcional con películas modernas. El tiempo de blix no cambia al reutilizar.
+44|Tiempo de revelador para esta tanda
+45|Revelador, blix, estabilizador. Revelador a {38C} ±{d0.3C}. Los tiempos de revelador y blix suben cada 4 carretes por litro (cada 2 en 500 ml).
+46|Revelador, blix, estabilizador. Revelador a {38C} ±{d0.3C}. Los tiempos de revelador y blix suben cada 4 carretes por litro. Con películas de ISO 400 o más, Rollei indica parar tras 3 escalones (12 carretes).
+47|Revelador, baño de paro, blanqueador, fijador, estabilizador. Todos los baños a {102F} para agitar por inversión.
+48|Agua destilada para el último llenado. Humectante opcional.
+49|Listo. Cuelga la película para secar.
+50|Vacía el agua. Vierte el revelador rápido.
+51|Vacía el agua. Vierte el revelador.
+52|Vacía. Llenado 2.
+53|ECN-2 añade un paso para quitar el remjet.
+54|Solo película ECN-2.
+55|ECN-2 con remjet (Vision3)
+56|Cambiar el agua durante todo el tiempo.
+57|Cambiar el agua.
+58|Tiempo extra de revelador por carrete (%)
+59|Instrucciones del kit FPP
+60|FPP no publica ajuste por reutilización. Se usa la regla C-41 habitual (la de CineStill): 2 % por carrete y litro.
+61|Tiempos de FPP: 4:40 para +1, 5:25 para +2.
+62|Fahrenheit
+63|Llenar el tanque con agua tibia, agitar unas veces y vaciar.
+64|Llenar el tanque con agua y vaciar.
+65|Llenar el tanque con agua a {106F}. El primer llenado reposa un minuto; los demás: llenar, agitar, vaciar.
+66|Llenar el tanque, agitar 5 s, vaciar y repetir durante todo el tiempo.
+67|Llenado {{n}}
+68|Llenado {{n}} hecho
+69|Llenado {{n}} de {{total}}: llenar con agua, agitar, vaciar.
+70|Llenar, agitar 5 s, vaciar, repetir.
+71|Llenar, agitar 5 s, vaciar. Repetir.
+72|Llenar, agitar, vaciar.
+73|Llenar, agitar, vaciar. Agua destilada para el último llenado; un humectante sin estabilizador sirve.
+74|Tipo de película
+75|Enjuague final
+76|Último baño. Sin agua después.
+77|Enjuague final
+78|Terminado
+79|Primer llenado (1 de {{total}}): dejar reposar.
+80|El primer llenado reposa 1:00, luego 2 llenados rápidos.
+81|Fijador
+82|Instrucciones del kit Flic Film C-41 de 1 litro.
+83|Flic Film no publica aquí ajuste por reutilización. Se usa la regla habitual: 2 % por carrete y litro.
+84|Formulado para ECN-2, funciona con C-41. Blanqueador y fijador separados, sin estabilizador. Revelador a {106F}, unos ±{d1F}.
+85|Químico nuevo: sin tiempo extra
+86|Prepárate: invertir en {{n}}…
+87|Cuelga la película para secar sin enjuagar.
+88|Cuelga la película para secar.
+89|Cuelga la película para secar. Registra los carretes para que los tiempos de la próxima tanda sean correctos.
+90|Enjuague con agua caliente para quitar el remjet. Agitar con fuerza y, si hace falta, limpiar con suavidad el lado del soporte.
+91|Incluir {{step}}
+92|Invertir los primeros 15 s, luego 5 s cada 30 s.
+93|Invertir los primeros 15 s, luego una vez cada 30 s.
+94|Invertir una vez y dejar reposar.
+95|Invertir una vez, dejar reposar.
+96|Mantener a {38C} ±{d0.3C}.
+97|Mantener a {38C}.
+98|Mantener entre {99-102F}.
+99|Seguir cambiando el agua.
+100|Mantenlo lejos de la botella de revelador.
+101|Mantener a {106F}, con un margen de unos {d1F}.
+102|Hoja de instrucciones del Kodak C-41 Film Processing Kit (tabla para tanque pequeño).
+103|Kodak no da regla de reutilización y dice que el revelador preparado dura cerca de 1 semana. Se usa la regla habitual: 2 % por carrete y litro.
+104|Kodak: añade 30 s de revelador para forzar 1 paso. No hay tiempo publicado para +2.
+105|Idioma
+106|Dejar reposar.
+107|Dejar en remojo.
+108|Registrar {{n}} carrete y empezar de nuevo
+109|Registrar {{n}} carretes y empezar de nuevo
+110|Pasa al siguiente paso.
+111|Pasa al estabilizador o cuelga para secar.
+112|Pasa a: {{step}}.
+113|Nuevo baño
+114|La hoja del kit no trae tiempos de forzado. Ajusta abajo el tiempo de revelador si necesitas forzar.
+115|Sin pasos
+116|Sin forzado
+117|Opcional con películas modernas.
+118|Opcional.
+119|Opcional. Kodak sugiere 3 a 5 min si los negativos salen poco densos.
+120|Pausa
+121|En pausa.
+122|Escuchar: tics de aviso, tono de inversión, golpes
+123|Vierte el blanqueador.
+124|Vierte el revelador.
+125|Vierte el enjuague final.
+126|Vierte el fijador.
+127|Vierte el estabilizador.
+128|Vacía el blanqueador. Empieza el primer lavado.
+129|Vacía el fijador. Empieza el segundo lavado.
+130|Devuelve el blanqueador a su botella.
+131|Devuelve el blanqueador.
+132|Devuelve el blanqueador. Vierte el fijador.
+133|Devuelve el blix a su botella.
+134|Devuelve el blix. Empieza el enjuague.
+135|Devuelve el blix. Empieza el lavado.
+136|Devuelve el revelador a su botella.
+137|Devuelve el revelador a su botella. Vierte el blix.
+138|Devuelve el revelador. Vierte el blanqueador.
+139|Devuelve el revelador. Vierte el blix.
+140|Devuelve el revelador. Vierte el baño de paro.
+141|Vacía el revelador. Vierte el blanqueador.
+142|Devuelve el fijador a su botella.
+143|Devuelve el fijador. Pasa directo al estabilizador. No enjuagues con agua.
+144|Devuelve el fijador. Empieza el lavado.
+145|Devuelve el baño de paro.
+146|Prelavado
+147|Precalentar
+148|Precalentar el tanque con agua a {38C}.
+149|Remojo previo
+150|Precalentar
+151|Precalentar el tanque cargado a {38C}.
+152|Precalentar con agua a {38C}.
+153|Prelavado
+154|Proceso
+155|Forzado
+156|Forzado +{{stops}}: +{{extra}} = {{time}}
+157|Forzado +{{stops}}: × {{ratio}} ({{from}} → {{to}} según la tabla del kit) = {{time}}
+158|Quitar el remjet
+159|Reiniciar
+160|Reposo. Próxima agitación en {{n}} s.
+161|Reposo. No hay más agitación en este paso.
+162|Restaurar los tiempos base de este kit
+163|Reanudar
+164|Enjuague
+165|Manual del Rollei Colorchem C-41 (RC11K).
+166|Rollei no publica tiempos de forzado. Ajusta abajo el tiempo de revelador si necesitas forzar.
+167|Tabla de Rollei: 1–4, 5–8, 9–12 y 13–16 carretes por litro.
+168|Carretes ya revelados en este baño
+169|Carretes en el tanque esta vez
+170|Carretes {{lo}}–{{hi}} del baño: +{{extra}} → {{time}}
+171|Carretes {{lo}}–{{hi}} del baño: sin tiempo extra
+172|Temp. ambiente
+173|Agua corriente o cambiar cada 30 s.
+174|Agua corriente o cambiar el agua cada 30 s.
+175|Agua corriente o llenar y vaciar 7 veces.
+176|Agua corriente o llenar y vaciar el tanque 7 veces.
+177|Con tus ajustes: {{time}}.
+178|Misma agitación que el revelador.
+179|Igual que el primer lavado.
+180|Decir en voz alta los pasos
+181|Blanqueador y fijador separados, enjuague final. Agitación de Kodak en tanque pequeño: 30 s al inicio, luego 2 s cada 15 s en el revelador.
+182|Blanqueador y fijador separados. Blanqueo muy corto. Sin lavado tras el fijador: el estabilizador debe ser lo último sobre la película.
+183|Según el volumen: {{pct}} % por carrete y litro.
+184|Ajustes
+185|Paso corto.
+186|Saltar paso
+187|Paso saltado. Pulsa Iniciar {{step}} cuando estés listo.
+188|Remojo de 10 a 30 segundos.
+189|Remojo a temperatura ambiente.
+190|Algunos ajustes guardados estaban dañados o eran inesperados, así que se restablecieron. Revisa el número de carretes y los tiempos de los pasos.
+191|Sonidos de agitación y vaciado
+192|Los avisos hablados usan las voces instaladas en este dispositivo. Un idioma sin voz instalada queda en silencio.
+193|Estabilizador
+194|Iniciar
+195|Empieza a vaciar
+196|Empieza a vaciar. Quedan {{n}} s.
+197|Iniciar {{step}}
+198|Baño de paro
+199|Unidad de temperatura
+200|Instrucciones del kit Tetenal Colortec C-41 (tabla a {38C}).
+201|Tabla de Tetenal: 1–4, 5–8, 9–12 y 13–16 carretes por litro.
+202|Tetenal: añade 30 s de revelador por paso forzado, a {38C}.
+203|Toda la botella, no solo lo que cabe en el tanque.
+204|Estos son los tiempos base del kit con químico nuevo. Toca uno para cambiarlo, o desmarca un paso para omitirlo. Los cambios se guardan por kit. Los tiempos que cambian por reutilización o forzado se calculan con los ajustes de arriba.
+205|Este dispositivo no tiene voz para este idioma, así que los avisos hablados están desactivados. Los sonidos siguen funcionando.
+206|Esta tanda supera la capacidad del kit de {{cap}} carretes para {{vol}} ml. Los resultados pueden variar; usa químico nuevo para película importante.
+207|El tiempo sube al reutilizar.
+208|El tiempo no cambia al reutilizar.
+209|Volumen total del baño (ml)
+210|Tibia
+211|Precalentar el tanque a la temperatura del proceso.
+212|Precalentar el tanque.
+213|Agua tibia
+214|Agua tibia a la temperatura del proceso.
+215|Lavado
+216|Pasaste la última fila de la tabla de reutilización, así que el tiempo se queda en la última fila.
+217|Tu propio valor. Cambia el volumen para restablecerlo.
+218|llenados
+219|Agua a {106F}
+220|{{after}} Luego pulsa Iniciar {{step}}.
+221|{{kit}} · revelador a {{temp}}
+222|{{n}} / {{cap}} carretes
+223|{{n}} minuto
+224|{{n}} minutos
+225|{{n}} carrete
+226|{{n}} carrete × {{pct}} % = +{{add}} % → {{time}} × {{f}} = {{result}}
+227|{{n}} carretes
+228|{{n}} carretes × {{pct}} % = +{{add}} % → {{time}} × {{f}} = {{result}}
+229|{{n}} segundo
+230|{{n}} segundos
+231|{{step}} listo
+232|{{step}} listo. {{after}}
+233|{{step}} en esta tanda: {{time}} (base {{base}}, más largo por la reutilización).
+234|{{step}} en esta tanda: {{time}}.
+235|{{step}} minutos
+236|{{step}} número de llenados
+237|{{step}} segundos
+238|{{step}}. Primer llenado, dejar reposar {{time}}.
+239|{{step}}. {{n}} llenados.
+240|Agua a ~{106F}

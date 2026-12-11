@@ -1,0 +1,13 @@
+const path = require("path");
+const ROOT = path.join(__dirname, "..");
+const { JSDOM, VirtualConsole } = require("jsdom"); const fs = require("fs");
+const errs = []; const vc = new VirtualConsole(); vc.on("jsdomError", e => errs.push(e.message.split("\n")[0]));
+const dom = new JSDOM(fs.readFileSync(path.join(ROOT, "dist", "index.html"), "utf8"), { runScripts: "dangerously", pretendToBeVisual: true, url: "https://example.org/", virtualConsole: vc });
+const d = dom.window.document, $ = id => d.getElementById("c41t-" + id);
+const show = l => console.log(l.padEnd(18), "| switch aria-checked:", $("unit").getAttribute("aria-checked"), "| header:", $("headSub").textContent, "| clock temp:", $("stepTemp").textContent, "| saved:", JSON.parse(dom.window.localStorage.getItem("c41TimerV3") || "{}").unit);
+show("start");
+$("unit").click(); show("tap switch");
+$("unit").click(); show("tap again");
+$("unitC").click(); show("tap °C label");
+$("unitF").click(); show("tap °F label");
+console.log("errors:", errs.length ? errs : "none");
